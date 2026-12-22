@@ -27,7 +27,7 @@ export default function Hero() {
         className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-swara-950/85 via-swara-950/30 to-transparent lg:bg-gradient-to-r lg:from-swara-950/90 lg:via-swara-950/30 lg:to-transparent"
       />
 
-      <div className="mx-auto grid w-full max-w-7xl flex-1 content-start gap-7 px-6 pt-22 pb-6 sm:content-center sm:gap-10 sm:pt-28 sm:pb-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:content-center lg:items-center lg:gap-16 lg:px-10 lg:pt-26 lg:pb-8">
+      <div className="mx-auto grid w-full max-w-7xl flex-1 grid-cols-1 content-start gap-7 px-6 pt-22 pb-6 sm:content-center sm:gap-10 sm:pt-28 sm:pb-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:content-center lg:items-center lg:gap-16 lg:px-10 lg:pt-26 lg:pb-8">
         <div className="max-w-2xl">
           <p className="mb-4 flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-swara-aqua uppercase sm:mb-6 sm:tracking-[0.25em]">
             <span className="h-px w-6 bg-swara-aqua/60 sm:w-10" />
