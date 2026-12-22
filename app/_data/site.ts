@@ -195,5 +195,6 @@ export const navLinks = [
   { href: "/services", label: "Layanan" },
   { href: "/members", label: "Anggota" },
   { href: "/portfolio", label: "Portofolio" },
+  { href: "/articles", label: "Artikel" },
   { href: "/contact", label: "Kontak" },
 ];
