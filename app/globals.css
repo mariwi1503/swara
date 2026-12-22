@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+
+  /* Palet SWARA. Latar gelap (hero, navbar, footer) memberi kesan elegan; teal dari profil
+     organisasi (PDF) menjadi aksen tegas: blok, ikon, label. Emas untuk tombol & sorotan. */
+  --color-swara-primary: #02717d;
+  /* Gelap/terang dari hue yang sama (±186°), untuk kedalaman & gradasi. */
+  --color-swara-primary-dark: #015a63;
+  --color-swara-primary-light: #1f8f9b;
+  /* Teal sangat gelap: latar hero/navbar/footer, teks di latar terang, tombol gelap. */
+  --color-swara-950: #0a2328;
+  --color-swara-900: #0f3138;
+  --color-swara-aqua: #7fe3f0;
+  /* Cyan muda untuk teks kecil di atas blok teal utama (4,6:1); aqua biasa hanya 3,9:1 di sana. */
+  --color-swara-aqua-light: #b8f1f7;
+  --color-swara-gold: #e3c07a;
+  /* Emas tua untuk teks di latar terang (kontras 5,3:1 di atas krem); emas biasa hanya 1,6:1. */
+  --color-swara-gold-deep: #7d5f1a;
+  /* Emas muda untuk teks kecil di atas blok teal utama (4,6:1); emas biasa hanya 3,3:1 di sana. */
+  --color-swara-gold-light: #f6e4b8;
+  --color-swara-cream: #f5f2ec;
+}
+
+/* Latar studio untuk foto anggota (PNG tanpa latar), sama di kartu, hero, dan profil. */
+@utility portrait-bg {
+  background-color: var(--color-swara-primary-dark);
+  background-image: radial-gradient(
+    ellipse 80% 75% at 50% 62%,
+    #2a9aa6 0%,
+    var(--color-swara-primary) 55%,
+    var(--color-swara-primary-dark) 100%
+  );
+}
+
+/* Latar gelap halaman (profil MC, 404): cahaya teal lembut di bawah navbar. */
+@utility page-glow {
+  background-color: var(--color-swara-950);
+  background-image:
+    radial-gradient(ellipse 60% 440px at 85% 0%, rgb(2 113 125 / 0.4), transparent 70%),
+    radial-gradient(ellipse 45% 320px at 5% 0%, rgb(29 92 102 / 0.32), transparent 70%),
+    linear-gradient(to bottom, var(--color-swara-900), var(--color-swara-950) 560px);
+  background-repeat: no-repeat;
+}
+
+body {
+  background: var(--color-swara-950);
+  color: #fff;
+  font-family: var(--font-sans);
+}
+
+/*
+ * Animasi muncul saat di-scroll, tanpa JavaScript.
+ * Browser yang belum mendukung scroll-driven animation tetap menampilkan konten apa adanya.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Pergantian kata dan kartu di hero. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+.rise-in {
+  animation: rise-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.fade-in {
+  animation: fade-in 0.7s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-in,
+  .fade-in {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Kunci scroll halaman selama galeri foto (dialog modal) terbuka. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}

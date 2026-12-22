@@ -1,0 +1,74 @@
+import Image from "next/image";
+import Link from "next/link";
+import logo from "@/public/images/logo-light.png";
+import { credentials, navLinks, org, waLink } from "../_data/site";
+import { Globe, MapPin, WhatsApp } from "./icons";
+
+export default function SiteFooter() {
+  return (
+    <footer className="border-t border-white/10 bg-swara-950 text-white/70">
+      <div className="mx-auto grid w-full max-w-7xl gap-12 px-6 py-16 md:grid-cols-[1.4fr_1fr_1fr] lg:px-10">
+        <div>
+          <Link href="/" className="-ml-3 inline-block" aria-label="SWARA — Beranda">
+            <Image src={logo} alt="SWARA — Solidaritas Pembawa Acara" className="h-14 w-auto" sizes="260px" />
+          </Link>
+          <p className="mt-4 max-w-sm text-sm leading-relaxed">{org.fullName}.</p>
+          <p className="mt-2 font-serif text-lg text-white/90 italic">{org.tagline}</p>
+          <ul className="mt-6 space-y-1 text-xs text-white/55">
+            {credentials.map((c) => (
+              <li key={c.title}>
+                {c.title} · {c.detail}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p className="text-xs font-semibold tracking-[0.2em] text-white/55 uppercase">Jelajahi</p>
+          <ul className="mt-4 space-y-3 text-sm">
+            {navLinks.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="transition-colors hover:text-white">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href="/join" className="transition-colors hover:text-white">
+                Gabung SWARA
+              </Link>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <p className="text-xs font-semibold tracking-[0.2em] text-white/55 uppercase">Kontak</p>
+          <ul className="mt-4 space-y-4 text-sm">
+            <li>
+              <a
+                href={waLink(org.humas.phone, "Halo Humas SWARA, saya ingin bertanya.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 transition-colors hover:text-white"
+              >
+                <WhatsApp className="h-4 w-4 text-swara-gold" />
+                {org.humas.phone} · {org.humas.label}
+              </a>
+            </li>
+            <li className="flex items-center gap-3">
+              <Globe className="h-4 w-4 text-swara-gold" />
+              {org.handle}
+            </li>
+            <li className="flex items-center gap-3">
+              <MapPin className="h-4 w-4 text-swara-gold" />
+              {org.area}
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div className="border-t border-white/10">
+        <p className="mx-auto w-full max-w-7xl px-6 py-6 text-xs text-white/55 lg:px-10">
+          © 2025 SWARA — {org.fullName}.
+        </p>
+      </div>
+    </footer>
+  );
+}
