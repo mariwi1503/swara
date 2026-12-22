@@ -1,11 +1,7 @@
 import ardiwinata from "@/public/images/advisors/ardiwinata.jpg";
 import davidN from "@/public/images/advisors/david-n.jpg";
 import utusan from "@/public/images/advisors/utusan-sarumaha.jpg";
-import oneDay from "@/public/images/events/one-day-with-swara.jpg";
-import oneDayFull from "@/public/images/events/one-day-with-swara-full.jpg";
 import pelantikan from "@/public/images/events/inauguration.jpg";
-import pelantikanFull from "@/public/images/events/inauguration-full.jpg";
-import talenta from "@/public/images/events/talents.jpg";
 
 /**
  * Konten organisasi, diambil dari "Profil Organisasi SWARA" (Humas SWARA).
@@ -39,6 +35,7 @@ export const credentials = [
 export const about = {
   body: "Solidaritas Pembawa Acara Kota Batam adalah perkumpulan pembawa acara, make up artist, dan wedding organizer Kota Batam yang dilantik oleh Walikota Batam, Dr. H. Amsakar Achmad, M.Si., pada 28 Oktober 2025 di Megamall Batam. SWARA telah terdaftar di Kesbangpol Kota Batam dan memiliki SK Kemenkumham Republik Indonesia nomor AHU-0006700.AH.01.07 Tahun 2025.",
   photo: pelantikan,
+  photoCaption: "Pelantikan pengurus SWARA · Megamall Batam, 28 Oktober 2025",
 };
 
 export const sambutan = {
@@ -129,57 +126,6 @@ export const eventTypes = [
   "Lainnya",
 ];
 
-// TODO: deskripsi portofolio belum ada di PDF — minta detail & foto ke Humas.
-// `gallery` = buka foto kegiatan di galeri; `href` = halaman tujuan; `wa` = pesan pembuka ke Humas.
-export type PortfolioItem = { title: string; detail: string } & (
-  | { gallery: GalleryKey }
-  | { href: string }
-  | { wa: string }
-);
-
-export const portofolio: PortfolioItem[] = [
-  { title: "One Day with Swara", detail: "Program kebersamaan dan apresiasi anggota.", gallery: "oneDay" },
-  {
-    title: "Industri Film",
-    detail: "Anggota terlibat di produksi dan akting film.",
-    wa: "Halo Humas SWARA, saya ingin bertanya soal talenta SWARA untuk produksi film.",
-  },
-  { title: "MC All Event", detail: "Wedding, korporat, protokoler, hingga hiburan.", href: "/services" },
-  {
-    title: "Event Collaboration",
-    detail: "Kolaborasi penyelenggaraan acara bersama mitra.",
-    wa: "Halo Humas SWARA, saya ingin berkolaborasi menyelenggarakan acara bersama SWARA.",
-  },
-  {
-    title: "Business Collaboration",
-    detail: "Kerja sama dengan brand dan pelaku usaha.",
-    wa: "Halo Humas SWARA, saya ingin menjajaki kerja sama brand/bisnis dengan SWARA.",
-  },
-];
-
-/** `image` = potongan untuk grid; `full` = foto utuh untuk galeri (lightbox). */
-export const gallery = {
-  pelantikan: {
-    image: pelantikan,
-    full: pelantikanFull,
-    alt: "Pelantikan SWARA di Megamall Batam",
-    caption: "Pelantikan pengurus SWARA · Megamall Batam, 28 Oktober 2025",
-  },
-  talenta: {
-    image: talenta,
-    full: talenta,
-    alt: "Kolase foto anggota SWARA",
-    caption: "Talenta SWARA",
-  },
-  oneDay: {
-    image: oneDay,
-    full: oneDayFull,
-    alt: "Anggota SWARA menerima piagam penghargaan pada acara One Day with Swara",
-    caption: "One Day with Swara",
-  },
-};
-export type GalleryKey = keyof typeof gallery;
-
 /** "0878 3170 0411" → "6287831700411" */
 export function toWaNumber(phone: string) {
   const digits = phone.replace(/\D/g, "");
@@ -194,7 +140,7 @@ export const navLinks = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Layanan" },
   { href: "/members", label: "Anggota" },
-  { href: "/portfolio", label: "Portofolio" },
+  { href: "/activities", label: "Kegiatan" },
   { href: "/articles", label: "Artikel" },
   { href: "/contact", label: "Kontak" },
 ];

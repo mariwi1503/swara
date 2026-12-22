@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { members } from "../../_data/members";
-import { about, gallery, layanan } from "../../_data/site";
+import { about, layanan } from "../../_data/site";
 import SectionHeading from "../section-heading";
 
 export default function About() {
@@ -48,7 +48,7 @@ export default function About() {
           </div>
           <figcaption className="absolute -bottom-6 left-6 right-6 rounded-2xl bg-swara-primary px-5 py-4 text-sm text-white shadow-xl sm:left-auto sm:-right-6 sm:max-w-xs">
             <span className="mb-1 block h-0.5 w-8 bg-swara-gold" />
-            {gallery.pelantikan.caption}
+            {about.photoCaption}
           </figcaption>
         </figure>
       </div>

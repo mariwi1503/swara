@@ -156,3 +156,31 @@ export function Pause(props: P) {
     </svg>
   );
 }
+
+export function Calendar(props: P) {
+  return (
+    <svg {...base} {...props}>
+      <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
+      <path d="M3.5 10h17M8 3v4M16 3v4" />
+    </svg>
+  );
+}
+
+export function Clock(props: P) {
+  return (
+    <svg {...base} {...props}>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 7.5V12l3 2" />
+    </svg>
+  );
+}
+
+export function Photos(props: P) {
+  return (
+    <svg {...base} {...props}>
+      <rect x="3" y="6" width="14" height="14" rx="2.5" />
+      <path d="M7 3h11.5A2.5 2.5 0 0 1 21 5.5V17" />
+      <path d="M3 16.5l4-4 3.5 3.5 2-2 4.5 4.5" />
+    </svg>
+  );
+}

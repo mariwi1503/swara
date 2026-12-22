@@ -7,7 +7,7 @@ const pages = [
   { path: "", priority: 1 },
   { path: "/services", priority: 0.9 },
   { path: "/members", priority: 0.9 },
-  { path: "/portfolio", priority: 0.7 },
+  { path: "/activities", priority: 0.7 },
   { path: "/articles", priority: 0.7 },
   { path: "/join", priority: 0.6 },
   { path: "/contact", priority: 0.8 },
