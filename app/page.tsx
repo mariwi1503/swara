@@ -4,6 +4,7 @@ import { org, SITE_URL } from "./_data/site";
 import Hero from "./_components/hero";
 import About from "./_components/sections/about";
 import Cta from "./_components/sections/cta";
+import MembersMarquee from "./_components/sections/members-marquee";
 import Advisors from "./_components/sections/advisors";
 import VisionMission from "./_components/sections/vision-mission";
 
@@ -35,6 +36,7 @@ export default function Home() {
       />
       <Hero />
       <About />
+      <MembersMarquee />
       <Advisors />
       <VisionMission />
       <Cta tone="light" />

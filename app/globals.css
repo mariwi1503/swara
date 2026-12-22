@@ -124,3 +124,58 @@ body {
 html:has(dialog[open]) {
   overflow: hidden;
 }
+
+/*
+ * Barisan berjalan (anggota di beranda). Isi `.marquee-track` = dua salinan baris yang sama;
+ * bergeser -50% lalu berulang, sehingga sambungannya tak terlihat. Jarak antarkartu memakai
+ * padding (bukan gap) agar kedua salinan persis sama lebar.
+ */
+.marquee {
+  overflow: hidden;
+  /* Ruang untuk cincin fokus kartu. */
+  padding-block: 0.5rem;
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 50s linear infinite;
+  will-change: transform;
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Tanpa animasi: baris biasa yang bisa digeser, tanpa salinan kedua. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    overflow-x: auto;
+    mask-image: none;
+    scroll-snap-type: x proximity;
+    padding-inline: 1.5rem;
+    scroll-padding-inline: 1.5rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(2 113 125 / 0.35) transparent;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+
+  .marquee-dup {
+    display: none;
+  }
+
+  .marquee-item {
+    scroll-snap-align: start;
+  }
+}
