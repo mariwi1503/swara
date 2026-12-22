@@ -20,7 +20,7 @@ export default function MobileMenu({ links }: { links: { href: string; label: st
   }, [open]);
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -31,19 +31,20 @@ export default function MobileMenu({ links }: { links: { href: string; label: st
       >
         {open ? <Close className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
       </button>
-      <div
-        id="mobile-menu"
-        hidden={!open}
-        className="fixed inset-0 z-50 bg-swara-950/97 px-6 pt-24 backdrop-blur-xl"
-      >
-        <nav aria-label="Navigasi seluler" className="flex flex-col gap-1 text-white">
+      {/* Panel dropdown di bawah header; area gelap di belakangnya menutup menu saat diketuk. */}
+      <div id="mobile-menu" hidden={!open} className="fixed inset-x-0 top-16 bottom-0 z-40">
+        <div aria-hidden onClick={() => setOpen(false)} className="absolute inset-0 bg-swara-950/60" />
+        <nav
+          aria-label="Navigasi seluler"
+          className="fade-in relative mx-3 mt-2 flex flex-col sm:mr-6 sm:ml-auto sm:w-80 rounded-2xl border border-white/10 bg-swara-950/97 p-2 text-white shadow-2xl shadow-black/40 backdrop-blur-xl"
+        >
           {links.map((l) => (
             <NavLink
               key={l.href}
               href={l.href}
               onClick={() => setOpen(false)}
-              className="border-b border-white/10 py-4 text-2xl font-semibold"
-              activeClassName="text-swara-gold"
+              className="rounded-xl px-4 py-3 text-base font-semibold transition-colors hover:bg-white/5"
+              activeClassName="bg-white/5 text-swara-gold"
             >
               {l.label}
             </NavLink>
@@ -51,7 +52,7 @@ export default function MobileMenu({ links }: { links: { href: string; label: st
           <Link
             href="/contact"
             onClick={() => setOpen(false)}
-            className="mt-8 rounded-full bg-swara-gold py-4 text-center font-semibold text-swara-950"
+            className="mt-2 rounded-full bg-swara-gold py-3 text-center text-sm font-semibold text-swara-950"
           >
             Booking MC
           </Link>

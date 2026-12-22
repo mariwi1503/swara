@@ -14,7 +14,7 @@ export default function SiteHeader() {
         <Link href="/" className="relative z-[60] -ml-2 flex items-center" aria-label="SWARA — Beranda">
           <Image src={logoMark} alt="SWARA" preload className="h-8 w-auto lg:h-9" sizes="180px" />
         </Link>
-        <nav aria-label="Navigasi utama" className="hidden items-center gap-5 text-[15px] font-semibold text-white md:flex lg:gap-8">
+        <nav aria-label="Navigasi utama" className="hidden items-center gap-6 text-[15px] font-semibold text-white lg:flex xl:gap-8">
           {navLinks.map((l) => (
             <NavLink
               key={l.href}

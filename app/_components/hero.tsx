@@ -48,10 +48,10 @@ export default function Hero() {
             talk show.
           </p>
           {/* Dua kolom sama lebar: kedua tombol selebar label terpanjang. */}
-          <div className="mt-6 grid w-full auto-cols-fr grid-flow-col gap-3 sm:mt-10 sm:w-fit">
+          <div className="mt-6 grid w-fit auto-cols-fr grid-flow-col gap-3 sm:mt-10">
             <Link
               href="/members"
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-swara-gold px-5 py-3.5 font-semibold sm:px-7 text-swara-950 transition-transform hover:-translate-y-0.5"
+              className="group inline-flex items-center justify-center gap-2 rounded-full bg-swara-gold px-5 py-3 text-sm font-semibold text-swara-950 sm:px-6 sm:text-[15px] transition-transform hover:-translate-y-0.5"
             >
               Cari MC
               <span aria-hidden className="transition-transform group-hover:translate-x-1">
@@ -60,7 +60,7 @@ export default function Hero() {
             </Link>
             <Link
               href="/join"
-              className="inline-flex items-center justify-center rounded-full border border-white/25 px-5 py-3.5 font-semibold whitespace-nowrap sm:px-7 text-white backdrop-blur-sm transition-colors hover:bg-white/10"
+              className="inline-flex items-center justify-center rounded-full border border-white/25 px-5 py-3 text-sm font-semibold whitespace-nowrap text-white sm:px-6 sm:text-[15px] backdrop-blur-sm transition-colors hover:bg-white/10"
             >
               Gabung SWARA
             </Link>
