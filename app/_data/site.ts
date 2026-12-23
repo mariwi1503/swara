@@ -140,7 +140,7 @@ export const navLinks = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Layanan" },
   { href: "/members", label: "Anggota" },
-  { href: "/activities", label: "Kegiatan" },
+  { href: "/activities", label: "Galeri" },
   { href: "/articles", label: "Artikel" },
   { href: "/contact", label: "Kontak" },
 ];

@@ -5,9 +5,9 @@ import Cta from "../_components/sections/cta";
 import { activities } from "../_data/activities";
 
 export const metadata: Metadata = {
-  title: "Kegiatan",
+  title: "Galeri",
   description:
-    "Kegiatan SWARA Kota Batam: pelantikan resmi oleh Walikota Batam, One Day with Swara, hingga pelatihan public speaking dan kolaborasi acara.",
+    "Galeri SWARA Kota Batam: pelantikan resmi oleh Walikota Batam, One Day with Swara, hingga pelatihan public speaking dan kolaborasi acara.",
   alternates: { canonical: "/activities" },
 };
 
@@ -19,9 +19,9 @@ export default function ActivitiesPage() {
           <SectionHeading
             as="h1"
             tone="light"
-            eyebrow="Kegiatan"
+            eyebrow="Galeri"
             title="Jejak SWARA di panggung Batam."
-            intro="Dari pelantikan resmi hingga kelas public speaking, inilah kegiatan anggota SWARA bersama masyarakat Batam."
+            intro="Dari pelantikan resmi hingga kelas public speaking, inilah galeri momen anggota SWARA bersama masyarakat Batam."
           />
 
           <div className="mt-10 lg:mt-12">

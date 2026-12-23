@@ -27,8 +27,8 @@ import latihan3 from "@/public/images/activities/latihan-rutin-anggota-3.jpg";
 import latihan4 from "@/public/images/activities/latihan-rutin-anggota-4.jpg";
 
 /**
- * Kegiatan SWARA: judul, deskripsi singkat, waktu, dan foto. Kartu di /activities langsung
- * membuka galeri fotonya. Urutan tampil otomatis dari tanggal terbaru; kegiatan tanpa tanggal di akhir.
+ * Isi halaman Galeri (/activities): judul, deskripsi singkat, waktu, dan foto. Kartu langsung
+ * membuka fotonya satu layar penuh. Urutan tampil otomatis dari tanggal terbaru; kegiatan tanpa tanggal di akhir.
  *
  * - Kegiatan tanpa `dummy` memakai fakta dari "Profil Organisasi SWARA" (Humas SWARA).
  *   Bagian bertanda TODO perlu dilengkapi/dikonfirmasi Humas.
@@ -44,7 +44,7 @@ export type ActivityPhoto = { src: StaticImageData; alt: string; credit?: PhotoC
 export type Activity = {
   slug: string;
   title: string;
-  /** Deskripsi singkat (satu-dua kalimat), tampil di kartu dan galeri. */
+  /** Deskripsi singkat (satu-dua kalimat), tampil saat foto dibuka. */
   description: string;
   /** Tanggal pelaksanaan, "YYYY-MM-DD". */
   date?: string;
