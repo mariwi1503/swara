@@ -27,15 +27,15 @@ export const org = {
 };
 
 export const credentials = [
-  { title: "Dilantik Walikota Batam", detail: "28 Oktober 2025" },
+  { title: "Dilantik Walikota Batam", detail: "18 November 2025" },
   { title: "Terdaftar Kesbangpol", detail: "Kota Batam" },
   { title: "SK Kemenkumham RI", detail: "AHU-0006700.AH.01.07 Th. 2025" },
 ];
 
 export const about = {
-  body: "Solidaritas Pembawa Acara Kota Batam adalah perkumpulan pembawa acara, make up artist, dan wedding organizer Kota Batam yang dilantik oleh Walikota Batam, Dr. H. Amsakar Achmad, M.Si., pada 28 Oktober 2025 di Megamall Batam. SWARA telah terdaftar di Kesbangpol Kota Batam dan memiliki SK Kemenkumham Republik Indonesia nomor AHU-0006700.AH.01.07 Tahun 2025.",
+  body: "Solidaritas Pembawa Acara Kota Batam adalah perkumpulan pembawa acara, make up artist, dan wedding organizer Kota Batam yang dilantik oleh Walikota Batam, Dr. H. Amsakar Achmad, M.Si., pada 18 November 2025 di Megamall Batam. SWARA telah terdaftar di Kesbangpol Kota Batam dan memiliki SK Kemenkumham Republik Indonesia nomor AHU-0006700.AH.01.07 Tahun 2025.",
   photo: pelantikan,
-  photoCaption: "Pelantikan pengurus SWARA · Megamall Batam, 28 Oktober 2025",
+  photoCaption: "Pelantikan pengurus SWARA · Megamall Batam, 18 November 2025",
 };
 
 export const sambutan = {

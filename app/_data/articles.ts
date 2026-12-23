@@ -28,7 +28,7 @@ const all: Article[] = [
     slug: "swara-resmi-dilantik-walikota-batam",
     title: "SWARA resmi dilantik Walikota Batam",
     excerpt:
-      "Solidaritas Pembawa Acara Kota Batam dilantik oleh Walikota Batam, Dr. H. Amsakar Achmad, M.Si., pada 28 Oktober 2025 di Megamall Batam.",
+      "Solidaritas Pembawa Acara Kota Batam dilantik oleh Walikota Batam, Dr. H. Amsakar Achmad, M.Si., pada 18 November 2025 di Megamall Batam.",
     category: "Organisasi",
     date: "2025-10-28",
     cover: pelantikanFull,
@@ -36,7 +36,7 @@ const all: Article[] = [
     body: [
       {
         type: "p",
-        text: "Solidaritas Pembawa Acara (SWARA) Kota Batam resmi dilantik oleh Walikota Batam, Dr. H. Amsakar Achmad, M.Si., pada 28 Oktober 2025 di Megamall Batam.",
+        text: "Solidaritas Pembawa Acara (SWARA) Kota Batam resmi dilantik oleh Walikota Batam, Dr. H. Amsakar Achmad, M.Si., pada 18 November 2025 di Megamall Batam.",
       },
       {
         type: "p",
