@@ -68,7 +68,7 @@ export default function SiteFooter() {
         <div className="mx-auto flex w-full max-w-7xl flex-col items-center gap-1.5 px-6 py-6 text-center text-xs text-white/55 lg:px-10">
           <p>© 2025 SWARA — {org.fullName}.</p>
           <p>
-            Powered by: <span className="font-semibold text-white/75">PT. Kuadran Teknologi Indonesia</span>
+            Powered by: <span className="font-semibold text-white/75">PT. Kuadran Teknologi</span>
           </p>
         </div>
       </div>
