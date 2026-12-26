@@ -22,6 +22,16 @@ model User {
   @@map("users")
 }
 
+/// Percobaan login per email; dipakai lib/login-limit.ts untuk memblokir sementara.
+model LoginAttempt {
+  email     String   @id @db.VarChar(255)
+  attempts  Int
+  expiresAt DateTime @map("expires_at")
+
+  @@index([expiresAt])
+  @@map("login_attempts")
+}
+
 model MemberCategory {
   id      Int                 @id @default(autoincrement())
   slug    String              @unique @db.VarChar(255)
