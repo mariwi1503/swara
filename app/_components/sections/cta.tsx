@@ -1,12 +1,16 @@
 import Link from "next/link";
-import { WaveMark } from "../icons";
+import { getSiteSettings } from "@/lib/content";
+import { humasAdviceLink } from "../../_data/site";
+import { WaveMark, WhatsApp } from "../icons";
 
 /**
  * Ajakan penutup halaman: kartu emas (sama dengan kartu Gabung) agar aksi utama selalu
  * dikenali dengan warna yang sama. `tone` mengikuti latar section sebelumnya, supaya kartu
  * terlihat sebagai penutup section itu, bukan pita warna baru.
  */
-export default function Cta({ tone = "dark" }: { tone?: "dark" | "light" }) {
+export default async function Cta({ tone = "dark" }: { tone?: "dark" | "light" }) {
+  const { contact } = await getSiteSettings();
+
   return (
     <section className={`px-6 pb-24 lg:px-10 lg:pb-32 ${tone === "light" ? "bg-swara-cream" : "bg-swara-primary"}`}>
       <div className="reveal relative mx-auto flex max-w-7xl flex-col gap-8 overflow-hidden rounded-[2rem] bg-swara-gold px-8 py-12 text-swara-950 sm:px-12 lg:flex-row lg:items-center lg:justify-between lg:py-14">
@@ -16,7 +20,7 @@ export default function Cta({ tone = "dark" }: { tone?: "dark" | "light" }) {
             Siap menghadirkan <em className="font-serif font-normal">suara</em> terbaik untuk acara Anda?
           </h2>
           <p className="mt-4 text-swara-950/75">
-            Pilih MC dari para anggota kami, atau ceritakan acara Anda dan Humas SWARA bantu carikan yang paling cocok.
+            Pilih sendiri dari daftar anggota dan hubungi MC-nya langsung, atau minta saran {contact.humasLabel} untuk mencarikan yang paling cocok.
           </p>
         </div>
         {/* Kolom sama lebar: kedua tombol selebar label terpanjang. */}
@@ -27,12 +31,15 @@ export default function Cta({ tone = "dark" }: { tone?: "dark" | "light" }) {
           >
             Cari MC <span aria-hidden className="text-swara-gold">→</span>
           </Link>
-          <Link
-            href="/contact"
-            className="inline-flex items-center justify-center rounded-full border border-swara-950/25 px-7 py-3.5 font-semibold transition-colors hover:bg-swara-950/10"
+          <a
+            href={humasAdviceLink(contact)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-swara-950/25 px-7 py-3.5 font-semibold transition-colors hover:bg-swara-950/10"
           >
-            Hubungi Humas
-          </Link>
+            <WhatsApp className="h-5 w-5" />
+            Minta Saran Humas
+          </a>
         </div>
       </div>
     </section>

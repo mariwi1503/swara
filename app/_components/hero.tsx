@@ -1,16 +1,20 @@
 import Link from "next/link";
-import { members } from "../_data/members";
-import { credentials } from "../_data/site";
+import { getPublicMembers, getSiteSettings } from "@/lib/content";
+import { credentials } from "../_data/organization";
 import HeroSpotlight, { type SpotlightMember } from "./hero-spotlight";
 import RotatingWord from "./rotating-word";
 import SoundWaveLoader from "./sound-wave-loader";
 
-// Hanya anggota yang punya cuplikan suara yang tampil di sorotan hero.
-const spotlight: SpotlightMember[] = members.flatMap((m) =>
-  m.audio ? [{ slug: m.slug, name: m.name, specialty: m.specialty, photo: m.photo, audio: m.audio }] : [],
-);
+export default async function Hero() {
+  const [{ identity }, members] = await Promise.all([getSiteSettings(), getPublicMembers()]);
+  const spotlight: SpotlightMember[] = members.map(({ slug, name, specialty, photo, audio }) => ({
+    slug,
+    name,
+    specialty,
+    photo,
+    audio,
+  }));
 
-export default function Hero() {
   return (
     <section className="relative isolate flex min-h-svh flex-col overflow-hidden bg-swara-950 text-white">
       {/* Latar statis: tampil sebelum/ tanpa WebGL */}
@@ -40,12 +44,7 @@ export default function Hero() {
             layak punya suara terbaik.
           </h1>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 sm:mt-6 sm:text-lg">
-            {/* Di ponsel cukup kalimat kedua, agar potret MC mendapat ruang sebagai fokus. */}
-            <span className="hidden sm:inline">
-              SWARA adalah wadah resmi pembawa acara, MUA, dan wedding organizer Kota Batam.{" "}
-            </span>
-            Kami menghadirkan MC profesional untuk wedding, acara korporat, protokoler, hingga
-            talk show.
+            {identity.heroText}
           </p>
           {/* Dua kolom sama lebar: kedua tombol selebar label terpanjang. */}
           <div className="mt-6 grid w-fit auto-cols-fr grid-flow-col gap-3 sm:mt-10">
@@ -66,7 +65,7 @@ export default function Hero() {
             </Link>
           </div>
         </div>
-        <HeroSpotlight items={spotlight} />
+        {spotlight.length > 0 && <HeroSpotlight items={spotlight} />}
       </div>
 
       <div className="relative bg-swara-primary">

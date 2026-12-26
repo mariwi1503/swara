@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
-import SiteFooter from "./_components/site-footer";
-import SiteHeader from "./_components/site-header";
-import { org, SITE_URL } from "./_data/site";
+import { ORG_FULL_NAME, ORG_NAME, SITE_URL } from "./_data/site";
+import { getSiteSettings } from "@/lib/content";
 import "./globals.css";
 
 const sans = Plus_Jakarta_Sans({
@@ -16,20 +15,23 @@ const serif = Fraunces({
   style: ["normal", "italic"],
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: {
-    default: `${org.name} — ${org.fullName}`,
-    template: `%s | ${org.name} Kota Batam`,
-  },
-  description: org.description,
-  keywords: ["MC Batam", "MC wedding Batam", "pembawa acara Batam", "MC korporat Batam", "public speaking Batam", "SWARA"],
-  openGraph: {
-    type: "website",
-    locale: "id_ID",
-    siteName: `${org.name} — ${org.fullName}`,
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { identity: org } = await getSiteSettings();
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: {
+      default: `${ORG_NAME} — ${ORG_FULL_NAME}`,
+      template: `%s | ${ORG_NAME} Kota Batam`,
+    },
+    description: org.description,
+    keywords: ["MC Batam", "MC wedding Batam", "pembawa acara Batam", "MC korporat Batam", "public speaking Batam", "SWARA"],
+    openGraph: {
+      type: "website",
+      locale: "id_ID",
+      siteName: `${ORG_NAME} — ${ORG_FULL_NAME}`,
+    },
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: "#0a2328",
@@ -43,17 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${sans.variable} ${serif.variable} h-full scroll-smooth antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <a
-          href="#konten"
-          className="sr-only z-[70] rounded-full bg-swara-gold px-4 py-2 text-swara-950 focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
-        >
-          Lewati ke konten
-        </a>
-        <SiteHeader />
-        <div id="konten" className="flex flex-1 flex-col">
-          {children}
-        </div>
-        <SiteFooter />
+        {children}
       </body>
     </html>
   );

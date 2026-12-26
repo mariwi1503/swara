@@ -1,4 +1,4 @@
-import { misi, visi } from "../../_data/site";
+import { misi, visi } from "../../_data/organization";
 import SectionHeading from "../section-heading";
 
 export default function VisionMission() {

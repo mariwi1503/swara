@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SWARA Kota Batam
 
-## Getting Started
+Website dan panel admin Solidaritas Pembawa Acara Kota Batam. Dibuat dengan Next.js, Prisma, dan MySQL.
 
-First, run the development server:
+## Menjalankan di komputer lokal
+
+1. Salin `.env.example` ke `.env`, lalu isi semua nilainya.
+2. Buat database MySQL kosong sesuai `DATABASE_URL`.
+3. Jalankan:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
+pnpm db:deploy   # membuat tabel
+pnpm db:seed     # mengisi admin, kategori, skill, artikel, dan pengaturan awal
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Website ada di http://localhost:3000 dan panel admin di http://localhost:3000/admin.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+pnpm install
+pnpm db:deploy
+pnpm db:seed     # hanya saat pertama kali
+pnpm build
+pnpm start
+```
 
-## Learn More
+- Database harus bisa diakses saat build, karena halaman publik dirender dari isinya.
+- `NEXT_PUBLIC_SITE_URL` dibaca saat build. Build ulang setelah mengubahnya.
+- Simpan folder `UPLOAD_DIR` di tempat yang tidak terhapus saat deploy, dan backup bersama database.
 
-To learn more about Next.js, take a look at the following resources:
+## Perintah lain
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Perintah | Kegunaan |
+| --- | --- |
+| `pnpm db:migrate` | Membuat migrasi baru setelah mengubah `prisma/schema.prisma` (lokal saja) |
+| `pnpm db:studio` | Melihat isi database |
+| `pnpm uploads:clean` | Menampilkan file upload yang tidak terpakai; tambahkan `--delete` untuk menghapusnya |
+| `pnpm lint` | Memeriksa kode |

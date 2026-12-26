@@ -1,6 +1,6 @@
 "use client";
 
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { heroAudio } from "./hero-audio";
@@ -12,8 +12,9 @@ export type SpotlightMember = {
   slug: string;
   name: string;
   specialty: string;
-  photo: StaticImageData;
-  audio: string;
+  photo: string;
+  /** Tanpa cuplikan suara, anggota tetap tampil; hanya tombol putarnya yang tidak ada. */
+  audio?: string;
 };
 
 const ROTATE_MS = 6000;
@@ -36,6 +37,7 @@ export default function HeroSpotlight({ items }: { items: SpotlightMember[] }) {
   const [hold, setHold] = useState(false);
 
   const n = items.length;
+  const anyAudio = items.some((m) => m.audio);
   const bySlug = useMemo(() => new Map(items.map((m) => [m.slug, m])), [items]);
   const slugs = useMemo(() => items.map((m) => m.slug), [items]);
   // Urutan acak dibuat di browser. Selama hidrasi (`bag` null), kartu dirender tak terlihat
@@ -178,6 +180,7 @@ export default function HeroSpotlight({ items }: { items: SpotlightMember[] }) {
                 src={current.photo}
                 alt={`Foto ${current.name}`}
                 fill
+                unoptimized={current.photo.startsWith("/api/uploads/")}
                 loading="eager"
                 sizes="380px"
                 className="object-cover object-top drop-shadow-[0_20px_40px_rgba(0,0,0,0.35)]"
@@ -198,7 +201,8 @@ export default function HeroSpotlight({ items }: { items: SpotlightMember[] }) {
             <p className="text-xs font-semibold tracking-[0.2em] text-swara-aqua uppercase">Anggota SWARA</p>
             <p className="mt-2 text-2xl leading-tight font-bold">{current.name}</p>
             <p className="mt-1 text-sm text-white/75">{current.specialty}</p>
-            <div className="mt-5 flex items-center gap-4">
+            {/* Bila sebagian anggota punya suara, tempatnya tetap disisakan agar tinggi kartu tidak berubah-ubah. */}
+            <div className={`mt-5 items-center gap-4 ${anyAudio ? "flex" : "hidden"} ${current.audio ? "" : "invisible"}`}>
               <button
                 type="button"
                 onClick={toggle}
@@ -223,7 +227,7 @@ export default function HeroSpotlight({ items }: { items: SpotlightMember[] }) {
           >
             Lihat profil <span aria-hidden>→</span>
           </Link>
-          <div className="flex items-center gap-3 text-white/70">
+          <div className={`items-center gap-3 text-white/70 ${n > 1 ? "flex" : "hidden"}`}>
             <button
               type="button"
               onClick={() => go(-1)}
@@ -233,7 +237,7 @@ export default function HeroSpotlight({ items }: { items: SpotlightMember[] }) {
               <ArrowLeft className="h-4 w-4" />
             </button>
             <span className="w-14 text-center tabular-nums">
-              {String((bag?.pos ?? 0) + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
+              {(bag?.pos ?? 0) + 1} / {n}
             </span>
             <button
               type="button"
@@ -258,6 +262,7 @@ export default function HeroSpotlight({ items }: { items: SpotlightMember[] }) {
                 src={current.photo}
                 alt={`Foto ${current.name}`}
                 fill
+                unoptimized={current.photo.startsWith("/api/uploads/")}
                 sizes="300px"
                 className="object-cover object-top"
               />
@@ -270,32 +275,35 @@ export default function HeroSpotlight({ items }: { items: SpotlightMember[] }) {
               className="absolute inset-x-0 top-[64%]"
             />
           </div>
-          <div className="relative z-20 -mt-12 flex items-center gap-3 [text-shadow:0_2px_16px_rgba(10,35,40,0.9)]">
+          <div className="relative z-20 -mt-12 flex min-h-12 items-center gap-3 [text-shadow:0_2px_16px_rgba(10,35,40,0.9)]">
             <Link href={`/mc/${current.slug}`} className="min-w-0 flex-1">
               <span className="block truncate text-lg leading-tight font-bold">{current.name}</span>
               <span className="mt-0.5 block truncate text-sm text-white/70">
                 {current.specialty} · <span className="text-swara-gold">Lihat profil →</span>
               </span>
             </Link>
-            <button
-              type="button"
-              onClick={toggle}
-              aria-label={playLabel}
-              className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-swara-gold text-swara-950 shadow-lg shadow-black/30"
-            >
-              <PlayIcon className={`h-5 w-5 ${playing ? "" : "ml-0.5"}`} />
-            </button>
+            {current.audio && (
+              <button
+                type="button"
+                onClick={toggle}
+                aria-label={playLabel}
+                className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-swara-gold text-swara-950 shadow-lg shadow-black/30"
+              >
+                <PlayIcon className={`h-5 w-5 ${playing ? "" : "ml-0.5"}`} />
+              </button>
+            )}
             <button
               type="button"
               onClick={() => go(1)}
               aria-label="Anggota berikutnya"
+              hidden={n < 2}
               className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/20 bg-swara-950/40 text-white/80 backdrop-blur-sm"
             >
               <ArrowRight className="h-4 w-4" />
             </button>
           </div>
         </div>
-        <div className="mt-3 h-0.5 overflow-hidden rounded-full bg-white/10">
+        <div className={`mt-3 h-0.5 overflow-hidden rounded-full bg-white/10 ${anyAudio ? "" : "hidden"}`}>
           <div className="h-full bg-swara-gold" style={{ width: `${progress * 100}%` }} />
         </div>
       </div>
@@ -303,7 +311,15 @@ export default function HeroSpotlight({ items }: { items: SpotlightMember[] }) {
       {/* Muat foto berikutnya lebih dulu agar pergantian kartu tidak berkedip. */}
       {next && (
         <div hidden>
-          <Image src={next.photo} alt="" loading="eager" sizes="380px" />
+          <Image
+            src={next.photo}
+            alt=""
+            width={380}
+            height={475}
+            unoptimized={next.photo.startsWith("/api/uploads/")}
+            loading="eager"
+            sizes="380px"
+          />
         </div>
       )}
 

@@ -45,6 +45,46 @@
   background-repeat: no-repeat;
 }
 
+/* Kartu anggota yang dibagikan (/profil): meja gelap, bingkai emas, garis halus, dan kilau. */
+@utility card-stage {
+  background: radial-gradient(ellipse 70% 60% at 50% 40%, #0f3f47 0%, var(--color-swara-950) 60%, #061619 100%);
+}
+
+@utility card-frame {
+  background: linear-gradient(135deg, #f6e4b8 0%, #a8823a 22%, #5c4a22 48%, #c9a45c 76%, #f6e4b8 100%);
+  box-shadow:
+    0 40px 80px -24px rgb(0 0 0 / 0.75),
+    0 12px 28px -12px rgb(0 0 0 / 0.55);
+}
+
+@utility card-lines {
+  background: repeating-radial-gradient(
+    circle at 0% 100%,
+    transparent 0 13px,
+    rgb(227 192 122 / 0.09) 13px 14px
+  );
+}
+
+@utility card-sheen {
+  background: linear-gradient(115deg, transparent 42%, rgb(255 255 255 / 0.16) 50%, transparent 58%) no-repeat;
+  background-size: 250% 100%;
+  background-position: 130% 0;
+  pointer-events: none;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: card-sheen 1.6s ease-out 0.5s both;
+  }
+}
+
+@keyframes card-sheen {
+  from {
+    background-position: 130% 0;
+  }
+  to {
+    background-position: -60% 0;
+  }
+}
+
 body {
   background: var(--color-swara-950);
   color: #fff;
@@ -128,19 +168,36 @@ html:has(dialog[open]) {
 /*
  * Barisan berjalan (anggota di beranda). Isi `.marquee-track` = dua salinan baris yang sama;
  * bergeser -50% lalu berulang, sehingga sambungannya tak terlihat. Jarak antarkartu memakai
- * padding (bukan gap) agar kedua salinan persis sama lebar.
+ * padding (bukan gap) agar kedua salinan persis sama lebar. `--count` = jumlah anggota; lebar
+ * baris dibatasi satu kartu kurang dari satu putaran, agar anggota yang sama tidak pernah
+ * terlihat dua kali di layar lebar.
  */
 .marquee {
+  --item: 14rem; /* sama dengan lebar .marquee-item: w-56, sm:w-64, lg:w-72 */
+  max-width: calc((var(--count) - 1) * var(--item));
+  margin-inline: auto;
   overflow: hidden;
   /* Ruang untuk cincin fokus kartu. */
   padding-block: 0.5rem;
   mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
 }
 
+@media (width >= 40rem) {
+  .marquee {
+    --item: 16rem;
+  }
+}
+
+@media (width >= 64rem) {
+  .marquee {
+    --item: 18rem;
+  }
+}
+
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee 50s linear infinite;
+  animation: marquee calc(var(--count) * 4s) linear infinite;
   will-change: transform;
 }
 
@@ -178,4 +235,101 @@ html:has(dialog[open]) {
   .marquee-item {
     scroll-snap-align: start;
   }
+}
+
+/* Tipografi artikel rich text (dipakai di Tiptap editor admin dan halaman artikel publik). */
+.article-prose p {
+  margin-top: 1rem;
+  line-height: 1.75;
+  color: rgb(10 35 40 / 0.82);
+}
+
+.article-prose > :first-child {
+  margin-top: 0;
+}
+
+.article-prose h2 {
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-swara-950);
+}
+
+.article-prose h3 {
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--color-swara-950);
+}
+
+.article-prose ul {
+  margin-top: 1rem;
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  color: rgb(10 35 40 / 0.82);
+}
+
+.article-prose ol {
+  margin-top: 1rem;
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  color: rgb(10 35 40 / 0.82);
+}
+
+.article-prose li {
+  margin-top: 0.45rem;
+  line-height: 1.7;
+}
+
+.article-prose li p {
+  margin-top: 0;
+}
+
+.article-prose blockquote {
+  margin-block: 1.75rem;
+  border-left: 4px solid var(--color-swara-gold);
+  border-radius: 0 1rem 1rem 0;
+  background-color: var(--color-swara-950);
+  padding: 1.25rem 1.5rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: #fff;
+}
+
+.article-prose blockquote p {
+  color: rgb(255 255 255 / 0.92);
+}
+
+.article-prose a {
+  color: var(--color-swara-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.article-prose a:hover {
+  color: var(--color-swara-primary-dark);
+}
+
+.article-prose hr {
+  margin-block: 2rem;
+  border: 0;
+  border-top: 1px solid rgb(10 35 40 / 0.12);
+}
+
+.article-prose-lg p,
+.article-prose-lg li {
+  font-size: 1.125rem;
+}
+
+.article-prose p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: rgb(10 35 40 / 0.4);
 }

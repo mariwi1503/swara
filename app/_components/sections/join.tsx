@@ -1,4 +1,5 @@
-import { org, waLink } from "../../_data/site";
+import { getSiteSettings } from "@/lib/content";
+import { waLink } from "../../_data/site";
 import { WaveMark, WhatsApp } from "../icons";
 
 const roles = [
@@ -11,7 +12,9 @@ const roles = [
   "Wedding organizer",
 ];
 
-export default function Join({ headingAs: Title = "h2" }: { headingAs?: "h1" | "h2" }) {
+export default async function Join({ headingAs: Title = "h2" }: { headingAs?: "h1" | "h2" }) {
+  const { contact } = await getSiteSettings();
+
   return (
     <section
       className={`bg-swara-cream px-6 pb-24 lg:px-10 lg:pb-32 ${Title === "h1" ? "pt-8 lg:pt-10" : "pt-24 lg:pt-32"}`}
@@ -39,8 +42,8 @@ export default function Join({ headingAs: Title = "h2" }: { headingAs?: "h1" | "
           <div className="lg:justify-self-end">
             <a
               href={waLink(
-                org.humas.phone,
-                "Halo Humas SWARA, saya tertarik bergabung menjadi anggota SWARA. Boleh minta info pendaftarannya?",
+                contact.humasPhone,
+                `Halo ${contact.humasLabel}, saya tertarik bergabung menjadi anggota SWARA. Boleh minta info pendaftarannya?`,
               )}
               target="_blank"
               rel="noopener noreferrer"

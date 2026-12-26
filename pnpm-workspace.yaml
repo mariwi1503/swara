@@ -1,3 +1,8 @@
 allowBuilds:
+  "@prisma/engines": true
+  # Ikut terpasang sebagai dependensi Prisma CLI, tidak dipakai aplikasi.
+  better-sqlite3: false
+  esbuild: true
+  prisma: true
   sharp: false
   unrs-resolver: false

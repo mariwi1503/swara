@@ -37,7 +37,7 @@ export function ArticleCover({ article, sizes, preload }: { article: Article; si
         alt={article.coverAlt ?? ""}
         fill
         preload={preload}
-        placeholder="blur"
+        unoptimized={article.cover.startsWith("/api/uploads/")}
         sizes={sizes}
         className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
       />

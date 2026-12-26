@@ -14,7 +14,7 @@ export default function MemberCard({ member, eager = false }: { member: Member; 
           src={member.photo}
           alt={`Foto ${member.name}`}
           fill
-          placeholder="blur"
+          unoptimized={member.photo.startsWith("/api/uploads/")}
           loading={eager ? "eager" : "lazy"}
           sizes="(min-width: 1280px) 22vw, (min-width: 768px) 30vw, 50vw"
           className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"

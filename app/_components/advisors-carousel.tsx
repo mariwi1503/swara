@@ -1,11 +1,11 @@
 "use client";
 
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
 import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, WaveMark } from "./icons";
 import { useReducedMotion } from "./use-reduced-motion";
 
-export type Advisor = { name: string; role: string; photo: StaticImageData; quote: string };
+export type Advisor = { name: string; role: string; photo: string; quote: string };
 
 /**
  * Pembina & penasehat: satu kartu penuh per orang (foto besar + kutipan), digeser
@@ -55,7 +55,7 @@ export default function AdvisorsCarousel({ people }: { people: Advisor[] }) {
                   src={p.photo}
                   alt={`Foto ${p.name}`}
                   fill
-                  placeholder="blur"
+                  unoptimized={p.photo.startsWith("/api/uploads/")}
                   sizes="(min-width: 1280px) 460px, (min-width: 768px) 38vw, 100vw"
                   className="object-cover object-top"
                 />

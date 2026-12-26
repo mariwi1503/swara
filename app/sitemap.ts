@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
-import { members } from "./_data/members";
-import { articles } from "./_data/articles";
+import { getPublicArticles, getPublicMembers } from "@/lib/content";
 import { SITE_URL } from "./_data/site";
 
 const pages = [
@@ -13,7 +12,9 @@ const pages = [
   { path: "/contact", priority: 0.8 },
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [articles, members] = await Promise.all([getPublicArticles(), getPublicMembers()]);
+
   return [
     ...pages.map((p) => ({ url: `${SITE_URL}${p.path}`, changeFrequency: "monthly" as const, priority: p.priority })),
     ...members.map((m) => ({
@@ -21,8 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
-    // Artikel dummy (contoh isi) tidak dimasukkan.
-    ...articles.filter((a) => !a.dummy).map((a) => ({
+    ...articles.map((a) => ({
       url: `${SITE_URL}/articles/${a.slug}`,
       ...(a.date && { lastModified: a.date }),
       changeFrequency: "yearly" as const,

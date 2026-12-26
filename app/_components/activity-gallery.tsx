@@ -1,13 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useRef, useState } from "react";
-import { formatActivityDate, type Activity } from "../_data/activities";
-import { ArrowLeft, ArrowRight, Calendar, Clock, Close, MapPin, Photos } from "./icons";
+import { formatActivityDate, photoThumbUrl, type Activity } from "../_data/activity-types";
+import { ArrowLeft, ArrowRight, Calendar, Close, MapPin, Photos } from "./icons";
 
 const darkRing = "outline-none focus-visible:ring-2 focus-visible:ring-swara-gold-light";
 const roundBtn = `absolute z-10 grid size-11 place-items-center rounded-full border border-white/25 bg-swara-950/50 backdrop-blur-sm transition-colors hover:border-swara-gold-light hover:text-swara-gold-light ${darkRing}`;
+
+const isUpload = (url: string) => url.startsWith("/api/uploads/");
 
 /**
  * Galeri: grid album foto. Kartu membuka foto satu layar penuh; geser dengan tombol, titik,
@@ -18,9 +19,9 @@ export default function ActivityGallery({ activities }: { activities: Activity[]
   const touchX = useRef<number | null>(null);
   const [active, setActive] = useState(0);
   const [index, setIndex] = useState(0);
-  const a = activities[active];
+  const a = activities[active] ?? activities[0];
   const n = a.photos.length;
-  const photo = a.photos[index];
+  const photo = a.photos[index] ?? a.photos[0];
 
   function open(i: number) {
     setActive(i);
@@ -38,7 +39,7 @@ export default function ActivityGallery({ activities }: { activities: Activity[]
     <>
       <ul className="grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-4">
         {activities.map((item, i) => (
-          <li key={item.slug} className="reveal">
+          <li key={item.id} className="reveal">
             <AlbumCard activity={item} preload={i < 4} onOpen={() => open(i)} />
           </li>
         ))}
@@ -63,10 +64,16 @@ export default function ActivityGallery({ activities }: { activities: Activity[]
       >
         <Image
           key={`${active}-${index}`}
-          src={photo.src}
+          src={photo.url}
           alt={photo.alt}
           fill
-          placeholder="blur"
+          unoptimized={isUpload(photo.url)}
+          // Thumbnail tampil dulu sampai foto asli selesai dimuat.
+          style={
+            isUpload(photo.url)
+              ? { background: `url("${photoThumbUrl(photo.url)}") center / contain no-repeat` }
+              : undefined
+          }
           sizes="100vw"
           className="fade-in object-contain"
         />
@@ -106,33 +113,6 @@ export default function ActivityGallery({ activities }: { activities: Activity[]
             <h2 className="text-lg font-bold text-balance text-swara-gold-light sm:text-xl">{a.title}</h2>
             <AlbumWhen activity={a} />
             <p className="mt-2 text-sm text-white/80">{a.description}</p>
-            {(photo.credit || a.article) && (
-              <p className="mt-2 text-xs text-white/60">
-                {photo.credit && (
-                  <>
-                    Foto:{" "}
-                    <a
-                      href={photo.credit.photoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`underline-offset-2 hover:text-white hover:underline ${darkRing}`}
-                    >
-                      {photo.credit.name}
-                    </a>{" "}
-                    / {photo.credit.source}
-                  </>
-                )}
-                {photo.credit && a.article && <span className="mx-2">·</span>}
-                {a.article && (
-                  <Link
-                    href={`/articles/${a.article}`}
-                    className={`font-semibold text-swara-gold-light underline-offset-2 hover:underline ${darkRing}`}
-                  >
-                    Baca artikelnya
-                  </Link>
-                )}
-              </p>
-            )}
             {n > 1 && (
               <>
                 <p aria-live="polite" className="sr-only">
@@ -141,7 +121,7 @@ export default function ActivityGallery({ activities }: { activities: Activity[]
                 <div className="mt-2 flex justify-center">
                   {a.photos.map((p, i) => (
                     <button
-                      key={p.src.src}
+                      key={p.url}
                       type="button"
                       onClick={() => setIndex(i)}
                       aria-label={`Foto ${i + 1}`}
@@ -165,7 +145,7 @@ export default function ActivityGallery({ activities }: { activities: Activity[]
   );
 }
 
-/** Tanggal, jam, dan lokasi, tampil di bawah judul saat foto dibuka. */
+/** Tanggal dan lokasi, tampil di bawah judul saat foto dibuka. */
 function AlbumWhen({ activity: a }: { activity: Activity }) {
   const item = "inline-flex items-center gap-2";
   const icon = "size-4 shrink-0 text-swara-gold-light";
@@ -175,12 +155,6 @@ function AlbumWhen({ activity: a }: { activity: Activity }) {
         <Calendar className={icon} />
         {a.date ? <time dateTime={a.date}>{formatActivityDate(a.date, "long")}</time> : <span>Tanggal menyusul</span>}
       </li>
-      {a.time && (
-        <li className={item}>
-          <Clock className={icon} />
-          {a.time}
-        </li>
-      )}
       {a.location && (
         <li className={item}>
           <MapPin className={icon} />
@@ -197,11 +171,11 @@ function AlbumCard({ activity: a, preload, onOpen }: { activity: Activity; prelo
   return (
     <article className="group relative h-52 overflow-hidden rounded-3xl bg-swara-950 shadow-sm shadow-swara-950/5 transition-shadow hover:shadow-xl hover:shadow-swara-950/20 has-focus-visible:ring-2 has-focus-visible:ring-swara-primary has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-swara-cream sm:h-60 md:h-75">
       <Image
-        src={cover.src}
+        src={photoThumbUrl(cover.url)}
         alt={cover.alt}
         fill
         preload={preload}
-        placeholder="blur"
+        unoptimized={isUpload(cover.url)}
         // Foto lanskap dipotong ke kartu tegak, jadi gambar yang diminta lebih lebar dari kartunya.
         sizes="(min-width: 1024px) 450px, (min-width: 768px) 50vw, 80vw"
         className="object-cover transition-transform duration-700 ease-out group-hover:scale-110 motion-reduce:transition-none"

@@ -1,130 +1,11 @@
-import ardiwinata from "@/public/images/advisors/ardiwinata.jpg";
-import davidN from "@/public/images/advisors/david-n.jpg";
-import utusan from "@/public/images/advisors/utusan-sarumaha.jpg";
-import pelantikan from "@/public/images/events/inauguration.jpg";
+import { requireEnv } from "@/lib/env";
 
-/**
- * Konten organisasi, diambil dari "Profil Organisasi SWARA" (Humas SWARA).
- * Salah ketik di PDF sudah dirapikan. Bagian bertanda TODO perlu dikonfirmasi Humas.
- */
+/** Nama organisasi; tetap, tidak diatur lewat admin. */
+export const ORG_NAME = "SWARA";
+export const ORG_FULL_NAME = "Solidaritas Pembawa Acara Kota Batam";
 
-// Set NEXT_PUBLIC_SITE_URL saat deploy (mis. https://swarakotabatam.id).
-export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3000");
-
-export const org = {
-  name: "SWARA",
-  fullName: "Solidaritas Pembawa Acara Kota Batam",
-  tagline: "Elegance in Words, Excellence in Performance",
-  description:
-    "Wadah resmi pembawa acara, MUA, dan wedding organizer Kota Batam. Temukan MC profesional untuk wedding, acara korporat, protokoler, hingga talk show.",
-  humas: { label: "Humas SWARA", phone: "0822 8778 1607" },
-  handle: "swarakotabatam", // TODO: pastikan ini akun Instagram atau domain website
-  area: "Tiban, Kota Batam", // TODO: alamat sekretariat lengkap
-};
-
-export const credentials = [
-  { title: "Dilantik Walikota Batam", detail: "18 November 2025" },
-  { title: "Terdaftar Kesbangpol", detail: "Kota Batam" },
-  { title: "SK Kemenkumham RI", detail: "AHU-0006700.AH.01.07 Th. 2025" },
-];
-
-export const about = {
-  body: "Solidaritas Pembawa Acara Kota Batam adalah perkumpulan pembawa acara, make up artist, dan wedding organizer Kota Batam yang dilantik oleh Walikota Batam, Dr. H. Amsakar Achmad, M.Si., pada 18 November 2025 di Megamall Batam. SWARA telah terdaftar di Kesbangpol Kota Batam dan memiliki SK Kemenkumham Republik Indonesia nomor AHU-0006700.AH.01.07 Tahun 2025.",
-  photo: pelantikan,
-  photoCaption: "Pelantikan pengurus SWARA · Megamall Batam, 18 November 2025",
-};
-
-export const sambutan = {
-  from: "Drs. Ardiwinata",
-  role: "Kepala Dinas Kebudayaan dan Pariwisata Kota Batam",
-  text: "Solidaritas Pembawa Acara Kota Batam bukan sekadar wadah berkumpulnya para insan pembawa acara, tetapi juga menjadi mitra strategis dalam menyampaikan informasi, mengedukasi masyarakat, dan menyuarakan berbagai program pemerintah kepada publik. Melalui kemampuan komunikasi, kreativitas, serta profesionalisme para anggotanya, SWARA Kota Batam memiliki potensi besar untuk menjadi perpanjangan tangan pemerintah dan program pembangunan daerah.",
-};
-
-export const pembina = [
-  {
-    name: "Drs. Ardiwinata",
-    role: "Pembina",
-    photo: ardiwinata,
-    quote:
-      "SWARA adalah perpanjangan tangan pemerintah untuk masyarakat; banyak program pemerintah tersampaikan ketika mereka mengisi sebuah acara. Ini adalah bentuk loyalitas untuk negeri.",
-  },
-  {
-    name: "Utusan Sarumaha, S.H.",
-    role: "Pembina & Penasehat",
-    photo: utusan,
-    quote:
-      "SWARA bukan sekadar suara yang terdengar, tetapi kekuatan yang menyatukan, menggerakkan, dan menghadirkan perubahan.",
-  },
-  {
-    name: "David N",
-    role: "Pembina & Penasehat",
-    photo: davidN,
-    // TODO: kutipan di PDF terpotong ("…semuanya boleh minum, siap")
-    quote: "SWARA bagaikan mata air yang jernih, semuanya boleh minum…",
-  },
-];
-
-export const visi = [
-  "Menjadi organisasi pembawa acara yang terdepan dalam memberikan pelayanan kepada masyarakat.",
-  "Menjadi ruang belajar terkemuka bagi pembawa acara di Kota Batam.",
-  "Menjadi referensi utama dalam menjalin kerja sama dengan instansi pemerintahan dan perusahaan swasta.",
-];
-
-export const misi = [
-  "Memberikan motivasi dan pelatihan langsung kepada seluruh anggota—pembawa acara, host, pembaca berita, moderator, penyiar radio, maupun presenter televisi di Kota Batam—agar percaya diri, berkarakter, berwawasan luas, cerdas, berkepribadian baik, dan berprestasi.",
-  "Memberikan pembekalan materi, baik teori maupun praktik, serta berpartisipasi aktif dalam berbagai kegiatan untuk meningkatkan keterampilan dan pengetahuan anggota di bidang public speaking.",
-  "Mendorong terciptanya komunitas pembawa acara yang profesional, solid, dan memiliki kepedulian sosial terhadap masyarakat.",
-  "Mengembangkan jejaring kemitraan yang luas dengan berbagai pihak untuk memperluas kesempatan dan potensi anggota.",
-];
-
-export const layanan = [
-  {
-    id: "mc",
-    title: "Master of Ceremony",
-    summary: "MC profesional untuk setiap jenis acara, dari yang sakral hingga meriah.",
-    tags: [
-      "Wedding",
-      "Corporate",
-      "Protokoler",
-      "Formal",
-      "Non-formal",
-      "Entertainment",
-      "Pendidikan",
-      "Religi",
-      "Olahraga",
-      "Brand Activation",
-    ],
-  },
-  {
-    id: "coaching",
-    title: "Coaching Public Speaking",
-    summary: "Pelatihan berbicara di depan umum untuk organisasi, instansi, dan calon pemimpin.",
-    tags: ["Public Speaking Organisasi", "Kepemimpinan"],
-  },
-  {
-    id: "influencer",
-    title: "Influencer",
-    summary: "Promosi produk dan brand lewat suara dan wajah yang dipercaya audiens Batam.",
-    tags: ["Promosi Brand", "Makanan & Minuman", "Kecantikan & Perawatan"],
-  },
-] as const;
-
-export const eventTypes = [
-  "Wedding",
-  "Corporate / Gathering",
-  "Protokoler / Formal",
-  "Talk Show / Podcast",
-  "Pendidikan / Wisuda",
-  "Religi",
-  "Olahraga",
-  "Brand Activation / Promosi",
-  "Coaching Public Speaking",
-  "Lainnya",
-];
+// Nilainya ditulis langsung (bukan hanya namanya) agar Next.js bisa menyertakannya di kode browser.
+export const SITE_URL = requireEnv("NEXT_PUBLIC_SITE_URL", process.env.NEXT_PUBLIC_SITE_URL);
 
 /** "0878 3170 0411" → "6287831700411" */
 export function toWaNumber(phone: string) {
@@ -136,8 +17,23 @@ export function waLink(phone: string, text: string) {
   return `https://wa.me/${toWaNumber(phone)}?text=${encodeURIComponent(text)}`;
 }
 
+type HumasContact = { humasLabel: string; humasPhone: string };
+
+/** Chat ke Humas untuk pertanyaan umum. */
+export function humasChatLink({ humasLabel, humasPhone }: HumasContact) {
+  return waLink(humasPhone, `Halo ${humasLabel}, saya ingin bertanya.`);
+}
+
+/** Chat ke Humas untuk minta saran MC, dengan detail acara yang tinggal dilengkapi pengunjung. */
+export function humasAdviceLink({ humasLabel, humasPhone }: HumasContact) {
+  return waLink(
+    humasPhone,
+    `Halo ${humasLabel}, saya sedang mencari MC untuk acara saya. Boleh minta saran MC yang cocok?\n\nJenis acara: \nTanggal: \nLokasi: `,
+  );
+}
+
 export const navLinks = [
-  { href: "/", label: "Home" },
+  { href: "/", label: "Beranda" },
   { href: "/services", label: "Layanan" },
   { href: "/members", label: "Anggota" },
   { href: "/activities", label: "Galeri" },

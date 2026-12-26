@@ -1,4 +1,4 @@
-import { layanan } from "../../_data/site";
+import { layanan } from "../../_data/services";
 import { Mic, Presentation, Sparkle } from "../icons";
 import SectionHeading from "../section-heading";
 

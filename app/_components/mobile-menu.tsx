@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Close, Menu } from "./icons";
 import NavLink from "./nav-link";
@@ -49,13 +48,6 @@ export default function MobileMenu({ links }: { links: { href: string; label: st
               {l.label}
             </NavLink>
           ))}
-          <Link
-            href="/contact"
-            onClick={() => setOpen(false)}
-            className="mt-2 rounded-full bg-swara-gold py-3 text-center text-sm font-semibold text-swara-950"
-          >
-            Booking MC
-          </Link>
         </nav>
       </div>
     </div>

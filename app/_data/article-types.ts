@@ -1,5 +1,3 @@
-import type { StaticImageData } from "next/image";
-
 /** Tipe & fungsi bantu artikel, tanpa data, agar aman diimpor oleh komponen klien. */
 
 export type Block =
@@ -20,12 +18,11 @@ export type Article = {
   /** Tanggal terbit, format YYYY-MM-DD. Kosongkan bila belum dikonfirmasi. */
   date?: string;
   /** Tanpa foto, kartu & halaman memakai sampul bergaya SWARA (gelombang + kategori). */
-  cover?: StaticImageData;
+  cover?: string;
   coverAlt?: string;
-  /** Kredit foto dari situs foto gratis (mis. Unsplash), ditampilkan di bawah sampul. */
-  credit?: { name: string; url: string; source: string; photoUrl: string };
+  /** Konten rich text (HTML) dari admin editor. */
+  content?: string;
   body: Block[];
-  dummy?: true;
 };
 
 const dateFormat = new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
@@ -37,8 +34,9 @@ export function formatDate(date: string) {
 
 /** Perkiraan waktu baca (±200 kata per menit). */
 export function readingMinutes(a: Article) {
-  const text = a.body
-    .map((b) => (b.type === "ul" ? b.items.join(" ") : b.text))
-    .join(" ");
-  return Math.max(1, Math.round(text.split(/\s+/).length / 200));
+  const text = a.content
+    ? a.content.replace(/<[^>]+>/g, " ")
+    : a.body.map((b) => (b.type === "ul" ? b.items.join(" ") : b.text)).join(" ");
+  const words = text.trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 200));
 }

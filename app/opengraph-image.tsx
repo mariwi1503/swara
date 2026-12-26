@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { ORG_FULL_NAME } from "./_data/site";
 
 export const alt = "SWARA — Solidaritas Pembawa Acara Kota Batam";
 export const size = { width: 1200, height: 630 };
@@ -21,7 +22,7 @@ export default function OpengraphImage() {
             Setiap momen layak punya suara terbaik.
           </div>
           <div style={{ marginTop: 28, fontSize: 26, color: "#7fe3f0", letterSpacing: 2 }}>
-            Solidaritas Pembawa Acara Kota Batam
+            {ORG_FULL_NAME}
           </div>
         </div>
         <img src={photoSrc} alt="" width={480} height={630} style={{ objectFit: "cover" }} />

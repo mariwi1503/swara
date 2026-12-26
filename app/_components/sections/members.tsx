@@ -1,13 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { categories, type Category, type Member } from "../../_data/members";
+import type { Member } from "../../_data/members";
 import MemberCard from "../member-card";
 
-type Filter = "Semua" | Category;
-
-export default function Members({ members }: { members: Member[] }) {
-  const [filter, setFilter] = useState<Filter>("Semua");
+export default function Members({ members, categories }: { members: Member[]; categories: string[] }) {
+  const [filter, setFilter] = useState<string>("Semua");
 
   // Spesialis kategori tampil lebih dulu, lalu MC "semua acara".
   const shown =
@@ -18,7 +16,7 @@ export default function Members({ members }: { members: Member[] }) {
           ...members.filter((m) => m.allEvent && !m.categories.includes(filter)),
         ];
 
-  const filters: Filter[] = ["Semua", ...categories];
+  const filters: string[] = ["Semua", ...categories];
 
   return (
     <>

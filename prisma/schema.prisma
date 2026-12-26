@@ -1,0 +1,164 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model User {
+  id           Int    @id @default(autoincrement())
+  email        String @unique @db.VarChar(255)
+  name         String @db.VarChar(255)
+  passwordHash String @map("password_hash") @db.VarChar(255)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("users")
+}
+
+model MemberCategory {
+  id      Int                 @id @default(autoincrement())
+  slug    String              @unique @db.VarChar(255)
+  name    String              @unique @db.VarChar(255)
+  members MemberCategoryMap[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("member_categories")
+}
+
+model Member {
+  id         Int                 @id @default(autoincrement())
+  slug       String              @unique @db.VarChar(255)
+  name       String              @db.VarChar(255)
+  credential String?             @db.Text // titile of education
+  specialty  String              @db.VarChar(255) // type of MCing
+  allEvent   Boolean             @default(false) @map("all_event")
+  categories MemberCategoryMap[]
+  skills     MemberSkillMap[]
+  tagline    String              @default("Elegance in Words, Excellence in Performance") @db.VarChar(255)
+  phone      String              @db.VarChar(50)
+  instagram  String?             @db.VarChar(100)
+  photoUrl   String              @map("photo_url") @db.Text
+  audioUrl   String?             @map("audio_url") @db.Text
+  isActive   Boolean             @default(true) @map("is_active")
+  sortOrder  Int                 @default(0) @map("sort_order")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([sortOrder])
+  @@map("members")
+}
+
+model MemberCategoryMap {
+  memberId   Int      @map("member_id")
+  categoryId Int      @map("category_id")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  member   Member         @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  category MemberCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@id([memberId, categoryId])
+  @@index([categoryId])
+  @@map("member_category_maps")
+}
+
+model Skill {
+  id      Int              @id @default(autoincrement())
+  slug    String           @unique @db.VarChar(255)
+  name    String           @unique @db.VarChar(255)
+  members MemberSkillMap[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("skills")
+}
+
+model MemberSkillMap {
+  memberId  Int      @map("member_id")
+  skillId   Int      @map("skill_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  member Member @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  skill  Skill  @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@id([memberId, skillId])
+  @@index([skillId])
+  @@map("member_skill_maps")
+}
+
+model Article {
+  id          Int     @id @default(autoincrement())
+  slug        String  @unique @db.VarChar(255)
+  title       String  @db.VarChar(255)
+  excerpt     String  @db.VarChar(500)
+  /// "Organisasi" | "Kegiatan" | "Tips" | "Wawasan"
+  category    String  @db.VarChar(50)
+  /// Tanggal terbit format YYYY-MM-DD (opsional)
+  date        String? @db.VarChar(10)
+  coverUrl    String? @map("cover_url") @db.Text
+  coverAlt    String? @map("cover_alt") @db.Text
+  /// Konten rich text (HTML dari editor)
+  content     String? @db.MediumText
+  /// Array of Block ({ type: "p" | "h2" | "ul" | "quote", ... }) — isi artikel dari seeder, dipakai selama `content` kosong
+  body        Json    @default("[]")
+  isPublished Boolean @default(true) @map("is_published")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([category])
+  @@index([date])
+  @@map("articles")
+}
+
+/// Album kegiatan di halaman Galeri (/activities).
+model Activity {
+  id          Int             @id @default(autoincrement())
+  title       String          @db.VarChar(255)
+  description String          @db.VarChar(500)
+  /// Tanggal pelaksanaan format YYYY-MM-DD (opsional)
+  date        String?         @db.VarChar(10)
+  location    String?         @db.Text
+  photos      ActivityPhoto[]
+  isPublished Boolean         @default(true) @map("is_published")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([date])
+  @@map("activities")
+}
+
+/// Foto album; urutan pertama dipakai sebagai sampul.
+model ActivityPhoto {
+  id         Int    @id @default(autoincrement())
+  activityId Int    @map("activity_id")
+  url        String @db.Text
+  alt        String @default("") @db.VarChar(300)
+  sortOrder  Int    @default(0) @map("sort_order")
+
+  activity Activity @relation(fields: [activityId], references: [id], onDelete: Cascade)
+
+  @@index([activityId, sortOrder])
+  @@map("activity_photos")
+}
+
+/// Data website yang diubah lewat /admin/settings, satu baris per bagian (lihat lib/site-settings-schema.ts).
+/// Bagian tanpa baris memakai isi bawaan di app/_data/site-settings.ts.
+model SiteSetting {
+  section   String   @id @db.VarChar(50)
+  value     Json
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("site_settings")
+}

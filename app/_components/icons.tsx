@@ -116,18 +116,44 @@ export function WhatsApp(props: P) {
   );
 }
 
-export function Menu(props: P) {
+/** Panah tebal berisi, melengkung dari kiri bawah ke kanan atas. */
+export function Share(props: P) {
   return (
-    <svg {...base} {...props}>
-      <path d="M4 7h16M4 12h16M4 17h10" />
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden {...props}>
+      <path d="M13.2 7V3.3c0-1 1.1-1.5 1.8-.9l7.4 6.5c.5.5.5 1.3 0 1.8L15 17.2c-.7.6-1.8.1-1.8-.9V13c-4.7 0-7.9 1.9-10.3 6.8-.4.8-1.5.5-1.5-.4C1.5 12.3 6 7.2 13.2 7z" />
     </svg>
   );
 }
 
-export function Expand(props: P) {
+export function Download(props: P) {
   return (
     <svg {...base} {...props}>
-      <path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" />
+      <path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" />
+    </svg>
+  );
+}
+
+export function Copy(props: P) {
+  return (
+    <svg {...base} {...props}>
+      <rect x="9" y="9" width="11" height="11" rx="2" />
+      <path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3" />
+    </svg>
+  );
+}
+
+export function Check(props: P) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M5 12.5l4.5 4.5L19 7.5" />
+    </svg>
+  );
+}
+
+export function Menu(props: P) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M4 7h16M4 12h16M4 17h10" />
     </svg>
   );
 }
@@ -162,15 +188,6 @@ export function Calendar(props: P) {
     <svg {...base} {...props}>
       <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
       <path d="M3.5 10h17M8 3v4M16 3v4" />
-    </svg>
-  );
-}
-
-export function Clock(props: P) {
-  return (
-    <svg {...base} {...props}>
-      <circle cx="12" cy="12" r="8.5" />
-      <path d="M12 7.5V12l3 2" />
     </svg>
   );
 }

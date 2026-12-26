@@ -1,11 +1,12 @@
 import Image from "next/image";
-import { members } from "../../_data/members";
-import { about, layanan } from "../../_data/site";
+import { getPublicMembers, getSiteSettings } from "@/lib/content";
+import { layanan } from "../../_data/services";
 import SectionHeading from "../section-heading";
 
-export default function About() {
+export default async function About() {
+  const [{ about }, members] = await Promise.all([getSiteSettings(), getPublicMembers()]);
   const stats = [
-    { value: String(members.length), label: "Anggota MC yang siap Anda booking" },
+    ...(members.length > 0 ? [{ value: String(members.length), label: "Anggota yang siap Anda hubungi" }] : []),
     { value: String(layanan[0].tags.length), label: "Jenis acara yang kami tangani" },
     { value: "2025", label: "Resmi dilantik Walikota Batam" },
   ];
@@ -39,9 +40,9 @@ export default function About() {
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-2xl shadow-swara-950/20">
             <Image
               src={about.photo}
-              alt="Anggota SWARA berfoto bersama dengan piagam saat pelantikan di Megamall Batam"
+              alt={about.photoAlt}
               fill
-              placeholder="blur"
+              unoptimized={about.photo.startsWith("/api/uploads/")}
               sizes="(min-width: 1024px) 40vw, 100vw"
               className="object-cover"
             />
