@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { requireAdminApi } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { deleteUploadedFileByUrl } from "@/lib/uploads";
-import { parseIdParam, parseJsonBody, slugify, updateMemberSchema } from "@/lib/validators";
+import { parseIdParam, parseJsonBody, updateMemberSchema } from "@/lib/validators";
 
 const memberInclude = {
   categories: {
@@ -36,24 +36,8 @@ export async function PATCH(req: Request, ctx: RouteContext<"/api/admin/members/
     const body = parsed.data;
     const data: Record<string, unknown> = {};
 
-    if (body.name !== undefined) {
-      data.name = body.name;
-      if (body.name !== existing.name) {
-        const base = slugify(body.name) || "member";
-        let candidate = base;
-        let counter = 2;
-        while (
-          await prisma.member.findFirst({
-            where: { slug: candidate, NOT: { id: existing.id } },
-            select: { id: true },
-          })
-        ) {
-          candidate = `${base}-${counter}`;
-          counter++;
-        }
-        data.slug = candidate;
-      }
-    }
+    // Slug dibuat sekali saat anggota didaftarkan, agar link profil yang sudah dibagikan tetap berlaku.
+    if (body.name !== undefined) data.name = body.name;
     if (body.credential !== undefined) data.credential = body.credential;
     if (body.specialty !== undefined) data.specialty = body.specialty;
     if (body.allEvent !== undefined) data.allEvent = body.allEvent;
@@ -94,8 +78,6 @@ export async function PATCH(req: Request, ctx: RouteContext<"/api/admin/members/
     revalidatePath("/");
     revalidatePath("/members");
     revalidatePath("/contact");
-    revalidatePath(`/mc/${existing.slug}`);
-    revalidatePath(`/profil/${existing.slug}`);
     revalidatePath(`/mc/${updated.slug}`);
     revalidatePath(`/profil/${updated.slug}`);
 

@@ -4,7 +4,7 @@ import { sanitizeArticleHtml } from "@/lib/article-html";
 import { requireAdminApi } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { deleteUploadedFileByUrl } from "@/lib/uploads";
-import { parseIdParam, parseJsonBody, slugify, updateArticleSchema } from "@/lib/validators";
+import { parseIdParam, parseJsonBody, updateArticleSchema } from "@/lib/validators";
 
 export async function PATCH(req: Request, ctx: RouteContext<"/api/admin/articles/[id]">) {
   const { error } = await requireAdminApi();
@@ -26,24 +26,8 @@ export async function PATCH(req: Request, ctx: RouteContext<"/api/admin/articles
     const body = parsed.data;
     const data: Record<string, unknown> = {};
 
-    if (body.title !== undefined) {
-      data.title = body.title;
-      if (body.title !== existing.title) {
-        const base = slugify(body.title) || "artikel";
-        let candidate = base;
-        let counter = 2;
-        while (
-          await prisma.article.findFirst({
-            where: { slug: candidate, NOT: { id: existing.id } },
-            select: { id: true },
-          })
-        ) {
-          candidate = `${base}-${counter}`;
-          counter++;
-        }
-        data.slug = candidate;
-      }
-    }
+    // Slug dibuat sekali saat artikel dibuat, agar link yang sudah dibagikan tetap berlaku.
+    if (body.title !== undefined) data.title = body.title;
     if (body.excerpt !== undefined) data.excerpt = body.excerpt;
     if (body.category !== undefined) data.category = body.category;
     if (body.coverUrl !== undefined) data.coverUrl = body.coverUrl;
@@ -69,7 +53,6 @@ export async function PATCH(req: Request, ctx: RouteContext<"/api/admin/articles
 
     revalidateTag("articles", "max");
     revalidatePath("/articles");
-    revalidatePath(`/articles/${existing.slug}`);
     revalidatePath(`/articles/${updated.slug}`);
 
     return NextResponse.json({ data: updated });
