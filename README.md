@@ -19,17 +19,7 @@ Website ada di http://localhost:3000 dan panel admin di http://localhost:3000/ad
 
 ## Production
 
-```bash
-pnpm install
-pnpm db:deploy
-pnpm db:seed     # hanya saat pertama kali
-pnpm build
-pnpm start
-```
-
-- Database harus bisa diakses saat build, karena halaman publik dirender dari isinya.
-- `NEXT_PUBLIC_SITE_URL` dibaca saat build. Build ulang setelah mengubahnya.
-- Simpan folder `UPLOAD_DIR` di tempat yang tidak terhapus saat deploy, dan backup bersama database.
+Cara memasang dan menjalankan aplikasi di server ada di [DEPLOY.md](DEPLOY.md).
 
 ## Perintah lain
 
