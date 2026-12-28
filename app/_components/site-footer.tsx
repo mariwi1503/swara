@@ -4,7 +4,8 @@ import logo from "@/public/images/logo-light.png";
 import { getSiteSettings } from "@/lib/content";
 import { credentials } from "../_data/organization";
 import { humasChatLink, navLinks, ORG_FULL_NAME, ORG_NAME } from "../_data/site";
-import { Globe, MapPin, WhatsApp } from "./icons";
+import { instagramUrl } from "../_data/members";
+import { Instagram, MapPin, WhatsApp } from "./icons";
 
 export default async function SiteFooter() {
   const { identity: org, contact } = await getSiteSettings();
@@ -57,9 +58,16 @@ export default async function SiteFooter() {
                 {contact.humasPhone} · {contact.humasLabel}
               </a>
             </li>
-            <li className="flex items-center gap-3">
-              <Globe className="h-4 w-4 text-swara-gold" />
-              {contact.handle}
+            <li>
+              <a
+                href={instagramUrl(contact.handle)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Instagram @${contact.handle}`}
+                className="flex items-center gap-3 transition-colors hover:text-white"
+              >
+                <Instagram className="h-4 w-4 text-swara-gold" />@{contact.handle}
+              </a>
             </li>
             <li className="flex items-center gap-3">
               <MapPin className="h-4 w-4 text-swara-gold" />

@@ -17,7 +17,7 @@ export const defaultSiteSettings: SiteSettings = {
   contact: {
     humasLabel: "Humas SWARA",
     humasPhone: "0822 8778 1607",
-    handle: "swarakotabatam", // TODO: pastikan ini akun Instagram atau domain website
+    handle: "swarakotabatam", // TODO: pastikan nama akun Instagram ini benar
     area: "Tiban, Kota Batam", // TODO: alamat sekretariat lengkap
   },
   about: {

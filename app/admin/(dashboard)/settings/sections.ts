@@ -37,7 +37,7 @@ export const sectionDefs: SectionDef[] = [
     fields: [
       { name: "humasLabel", label: "Nama kontak", type: "text" },
       { name: "humasPhone", label: "Nomor WhatsApp", type: "phone", hint: "mis. 0822 8778 1607" },
-      { name: "handle", label: "Media sosial", type: "text" },
+      { name: "handle", label: "Instagram", type: "text", hint: "Nama akun, mis. swarakotabatam" },
       { name: "area", label: "Sekretariat / alamat", type: "text" },
     ],
   },

@@ -4,6 +4,11 @@ import { localPhotoPath, phoneNumber } from "@/lib/validators";
 const text = (label: string, max: number) =>
   z.string().trim().min(1, `${label} wajib diisi.`).max(max, `${label} maksimal ${max} karakter.`);
 
+/** Nama akun saja, karena dipakai menyusun tautan; "@nama" dan tautan profil Instagram dirapikan. */
+const instagramHandle = text("Instagram", 100)
+  .transform((v) => v.replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i, "").replace(/^@/, "").replace(/[/?#].*$/, ""))
+  .refine((v) => /^[A-Za-z0-9._]{1,30}$/.test(v), "Nama akun Instagram tidak valid. Contoh: swarakotabatam.");
+
 /** Setiap kunci adalah satu bagian (tab) di /admin/settings dan satu baris di tabel `site_settings`. */
 export const siteSettingsSchemas = {
   identity: z.object({
@@ -14,7 +19,7 @@ export const siteSettingsSchemas = {
   contact: z.object({
     humasLabel: text("Nama kontak", 60),
     humasPhone: phoneNumber,
-    handle: text("Media sosial", 100),
+    handle: instagramHandle,
     area: text("Sekretariat", 200),
   }),
   about: z.object({

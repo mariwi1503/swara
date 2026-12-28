@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { getSiteSettings } from "@/lib/content";
 import { humasAdviceLink, humasChatLink } from "../../_data/site";
-import { Globe, MapPin, WhatsApp } from "../icons";
+import { instagramUrl } from "../../_data/members";
+import { Instagram, MapPin, WhatsApp } from "../icons";
 import SectionHeading from "../section-heading";
 
 export default async function Contact() {
@@ -54,14 +55,21 @@ export default async function Contact() {
                 </span>
               </a>
             </li>
-            <li className="flex items-center gap-4">
-              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-swara-primary text-swara-gold">
-                <Globe className="h-5 w-5" />
-              </span>
-              <span>
-                <span className="block text-sm text-swara-950/65">Media sosial</span>
-                <span className="font-semibold">{contact.handle}</span>
-              </span>
+            <li>
+              <a
+                href={instagramUrl(contact.handle)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-4"
+              >
+                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-swara-primary text-swara-gold">
+                  <Instagram className="h-5 w-5" />
+                </span>
+                <span>
+                  <span className="block text-sm text-swara-950/65">Instagram</span>
+                  <span className="font-semibold group-hover:text-swara-primary">@{contact.handle}</span>
+                </span>
+              </a>
             </li>
             <li className="flex items-center gap-4">
               <span className="grid h-12 w-12 place-items-center rounded-2xl bg-swara-primary text-swara-gold">
