@@ -6,7 +6,7 @@ import { requireEnv } from "@/lib/env";
 import { prisma } from "@/lib/prisma";
 
 export const SESSION_COOKIE_NAME = "swara_admin_session";
-const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 hari
+const SESSION_TTL_SECONDS = 60 * 60 * 24 * 3; // 3 hari
 const BCRYPT_SALT_ROUNDS = 12;
 
 export type SessionUser = {
