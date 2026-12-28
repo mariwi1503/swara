@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import ActivityGallery from "@/app/_components/activity-gallery";
+import { Suspense } from "react";
+import ActivityBrowser, { ActivityBrowserFromUrl } from "@/app/_components/activity-browser";
 import SectionHeading from "@/app/_components/section-heading";
 import Cta from "@/app/_components/sections/cta";
 import { getPublicActivities } from "@/lib/content";
@@ -28,7 +29,10 @@ export default async function ActivitiesPage() {
 
           <div className="mt-10 lg:mt-12">
             {activities.length > 0 ? (
-              <ActivityGallery activities={activities} />
+              // Halaman 1 dirender statis; setelah URL terbaca di browser, halaman dari URL diterapkan.
+              <Suspense fallback={<ActivityBrowser activities={activities} params={null} />}>
+                <ActivityBrowserFromUrl activities={activities} />
+              </Suspense>
             ) : (
               <p className="text-swara-950/60">Belum ada kegiatan yang ditampilkan.</p>
             )}

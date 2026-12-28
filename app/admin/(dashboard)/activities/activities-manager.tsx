@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent, type ReactNode } from "react";
 import { formatActivityDate, MAX_ACTIVITY_PHOTOS, photoThumbUrl } from "@/app/_data/activity-types";
+import { ListFooter, usePagedRows } from "../../_components/table-pagination";
 import Toast, { type ToastMessage } from "../../_components/toast";
 import { toAdminActivity, type AdminActivity } from "./admin-activity";
 import PhotosField from "./photos-field";
@@ -21,16 +22,11 @@ const inputCls =
   "w-full rounded-xl border border-swara-950/15 bg-white px-3.5 py-2.5 text-sm text-swara-950 placeholder:text-swara-950/40 focus:border-swara-primary focus:ring-2 focus:ring-swara-primary/20 focus:outline-none";
 const toolbarCls =
   "rounded-xl border border-swara-950/12 bg-white px-3.5 py-2 text-sm text-swara-950/85 placeholder:text-swara-950/40 focus:border-swara-primary focus:ring-2 focus:ring-swara-primary/15 focus:outline-none";
-const pageBtn =
-  "cursor-pointer rounded-lg border border-swara-950/12 bg-white px-3 py-1.5 font-semibold text-swara-950/75 transition hover:bg-swara-950/5 disabled:cursor-not-allowed disabled:opacity-40";
-
-const PAGE_SIZE = 12;
 
 export default function ActivitiesManager({ initialActivities }: { initialActivities: AdminActivity[] }) {
   const [activities, setActivities] = useState(initialActivities);
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<"" | "published" | "draft">("");
-  const [page, setPage] = useState(1);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
   const [form, setForm] = useState<FormState>(emptyForm);
@@ -49,10 +45,7 @@ export default function ActivitiesManager({ initialActivities }: { initialActivi
     })
     .sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
 
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-  const safePage = Math.min(page, totalPages);
-  const startIndex = (safePage - 1) * PAGE_SIZE;
-  const paginated = filtered.slice(startIndex, startIndex + PAGE_SIZE);
+  const paged = usePagedRows(filtered);
 
   const busy = saving || uploading;
   const set = (patch: Partial<FormState>) => setForm((prev) => ({ ...prev, ...patch }));
@@ -145,7 +138,7 @@ export default function ActivitiesManager({ initialActivities }: { initialActivi
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
-              setPage(1);
+              paged.setPage(1);
             }}
             placeholder="Cari kegiatan..."
             className={`w-full sm:w-64 ${toolbarCls}`}
@@ -155,7 +148,7 @@ export default function ActivitiesManager({ initialActivities }: { initialActivi
             value={status}
             onChange={(e) => {
               setStatus(e.target.value as typeof status);
-              setPage(1);
+              paged.setPage(1);
             }}
             className={toolbarCls}
           >
@@ -174,9 +167,9 @@ export default function ActivitiesManager({ initialActivities }: { initialActivi
         </button>
       </div>
 
-      {paginated.length > 0 ? (
+      {paged.shown.length > 0 ? (
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
-          {paginated.map((a) => (
+          {paged.shown.map((a) => (
             <li
               key={a.id}
               className="group relative flex flex-col overflow-hidden rounded-2xl border border-swara-950/8 bg-white shadow-xs transition hover:border-swara-primary/35 hover:shadow-md has-[.card-edit:focus-visible]:ring-2 has-[.card-edit:focus-visible]:ring-swara-primary"
@@ -246,24 +239,7 @@ export default function ActivitiesManager({ initialActivities }: { initialActivi
         </div>
       )}
 
-      <div className="flex flex-col items-center justify-between gap-3 rounded-2xl border border-swara-950/8 bg-white px-5 py-3 text-xs text-swara-950/60 shadow-xs sm:flex-row">
-        <span>
-          {filtered.length === 0
-            ? "0 kegiatan"
-            : `Menampilkan ${startIndex + 1}–${startIndex + paginated.length} dari ${filtered.length} kegiatan`}
-        </span>
-        <div className="flex items-center gap-2">
-          <button type="button" disabled={safePage <= 1} onClick={() => setPage(safePage - 1)} className={pageBtn}>
-            ← Sebelumnya
-          </button>
-          <span>
-            {safePage} / {totalPages}
-          </span>
-          <button type="button" disabled={safePage >= totalPages} onClick={() => setPage(safePage + 1)} className={pageBtn}>
-            Berikutnya →
-          </button>
-        </div>
-      </div>
+      <ListFooter paged={paged} noun="kegiatan" all={activities.length} className="rounded-2xl border border-swara-950/8 shadow-xs" />
 
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-swara-950/60 p-4 backdrop-blur-xs">

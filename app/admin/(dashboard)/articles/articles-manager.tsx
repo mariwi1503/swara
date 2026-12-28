@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { Share } from "@/app/_components/icons";
 import { articleCategories } from "@/app/_data/article-types";
+import { ListFooter, usePagedRows } from "../../_components/table-pagination";
 import Toast, { type ToastMessage } from "../../_components/toast";
 import MediaUploadField from "../../_components/media-upload-field";
 import RichTextEditor from "../../_components/rich-text-editor";
@@ -35,14 +36,11 @@ const emptyForm: FormState = {
 const inputCls =
   "w-full rounded-xl border border-swara-950/15 bg-white px-3.5 py-2.5 text-sm text-swara-950 placeholder:text-swara-950/40 focus:border-swara-primary focus:ring-2 focus:ring-swara-primary/20 focus:outline-none";
 
-const PAGE_SIZE = 12;
-
 export default function ArticlesManager({ initialArticles }: { initialArticles: AdminArticleRow[] }) {
   const [articles, setArticles] = useState<AdminArticleRow[]>(initialArticles);
   const [query, setQuery] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("");
   const [sortBy, setSortBy] = useState<"date_desc" | "title_asc" | "published_first">("date_desc");
-  const [page, setPage] = useState(1);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [editorSessionKey, setEditorSessionKey] = useState(0);
   const [modalOpen, setModalOpen] = useState(false);
@@ -70,10 +68,7 @@ export default function ArticlesManager({ initialArticles }: { initialArticles: 
       }
     });
 
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-  const safePage = Math.min(page, totalPages);
-  const startIndex = (safePage - 1) * PAGE_SIZE;
-  const paginated = filtered.slice(startIndex, startIndex + PAGE_SIZE);
+  const paged = usePagedRows(filtered);
 
   function openCreate() {
     setEditingId(null);
@@ -214,7 +209,7 @@ export default function ArticlesManager({ initialArticles }: { initialArticles: 
               value={query}
               onChange={(e) => {
                 setQuery(e.target.value);
-                setPage(1);
+                paged.setPage(1);
               }}
               placeholder="Cari artikel..."
               className="w-full rounded-xl border border-swara-950/12 bg-white py-2 pr-3.5 pl-10 text-sm text-swara-950 placeholder:text-swara-950/40 focus:border-swara-primary focus:ring-2 focus:ring-swara-primary/15 focus:outline-none"
@@ -226,7 +221,7 @@ export default function ArticlesManager({ initialArticles }: { initialArticles: 
             value={categoryFilter}
             onChange={(e) => {
               setCategoryFilter(e.target.value);
-              setPage(1);
+              paged.setPage(1);
             }}
             className="rounded-xl border border-swara-950/12 bg-white px-3.5 py-2 text-sm text-swara-950/85 focus:border-swara-primary focus:ring-2 focus:ring-swara-primary/15 focus:outline-none"
           >
@@ -243,7 +238,7 @@ export default function ArticlesManager({ initialArticles }: { initialArticles: 
             value={sortBy}
             onChange={(e) => {
               setSortBy(e.target.value as typeof sortBy);
-              setPage(1);
+              paged.setPage(1);
             }}
             className="rounded-xl border border-swara-950/12 bg-white px-3.5 py-2 text-sm text-swara-950/85 focus:border-swara-primary focus:ring-2 focus:ring-swara-primary/15 focus:outline-none"
           >
@@ -263,9 +258,9 @@ export default function ArticlesManager({ initialArticles }: { initialArticles: 
       </div>
 
       {/* Article Card Grid (up to 6 columns across) */}
-      {paginated.length > 0 ? (
+      {paged.shown.length > 0 ? (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
-          {paginated.map((a) => (
+          {paged.shown.map((a) => (
             <article
               key={a.id}
               tabIndex={0}
@@ -359,50 +354,7 @@ export default function ArticlesManager({ initialArticles }: { initialArticles: 
         </div>
       )}
 
-      {/* Pagination Bar */}
-      <div className="flex flex-col items-center justify-between gap-3 rounded-2xl border border-swara-950/8 bg-white px-5 py-3 text-xs text-swara-950/60 shadow-xs sm:flex-row">
-        <span>
-          {filtered.length === 0
-            ? "0 artikel"
-            : `Menampilkan ${startIndex + 1}–${Math.min(startIndex + PAGE_SIZE, filtered.length)} dari ${filtered.length} artikel`}
-        </span>
-
-        <div className="flex items-center gap-1.5">
-          <button
-            type="button"
-            disabled={safePage <= 1}
-            onClick={() => setPage((p) => Math.max(1, p - 1))}
-            className="cursor-pointer rounded-lg border border-swara-950/12 bg-white px-3 py-1.5 font-semibold text-swara-950/75 transition hover:bg-swara-950/5 disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            ← Sebelumnya
-          </button>
-
-          {Array.from({ length: totalPages }, (_, i) => i + 1).map((num) => (
-            <button
-              key={num}
-              type="button"
-              onClick={() => setPage(num)}
-              aria-current={num === safePage ? "page" : undefined}
-              className={`h-8 min-w-8 cursor-pointer rounded-lg px-2 font-semibold transition ${
-                num === safePage
-                  ? "bg-swara-primary text-white shadow-xs"
-                  : "border border-swara-950/12 bg-white text-swara-950/75 hover:bg-swara-950/5"
-              }`}
-            >
-              {num}
-            </button>
-          ))}
-
-          <button
-            type="button"
-            disabled={safePage >= totalPages}
-            onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-            className="cursor-pointer rounded-lg border border-swara-950/12 bg-white px-3 py-1.5 font-semibold text-swara-950/75 transition hover:bg-swara-950/5 disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            Berikutnya →
-          </button>
-        </div>
-      </div>
+      <ListFooter paged={paged} noun="artikel" all={articles.length} className="rounded-2xl border border-swara-950/8 shadow-xs" />
 
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-swara-950/60 p-4 backdrop-blur-xs">

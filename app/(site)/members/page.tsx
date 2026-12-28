@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { getPublicMemberCategories, getPublicMembers, getSiteSettings } from "@/lib/content";
 import { humasAdviceLink } from "@/app/_data/site";
 import { WhatsApp } from "@/app/_components/icons";
 import SectionHeading from "@/app/_components/section-heading";
-import Members from "@/app/_components/sections/members";
+import Members, { MembersFromUrl } from "@/app/_components/sections/members";
 
 export const metadata: Metadata = {
   title: "Anggota SWARA · MC Profesional Batam",
@@ -46,7 +47,11 @@ export default async function MembersPage() {
               Minta saran {contact.humasLabel}
             </a>
           </p>
-          <Members members={members} categories={categories} />
+          {/* Halaman 1 tanpa filter dirender statis; setelah URL terbaca di browser,
+              kategori dan halaman dari URL diterapkan. */}
+          <Suspense fallback={<Members members={members} categories={categories} params={null} />}>
+            <MembersFromUrl members={members} categories={categories} />
+          </Suspense>
         </div>
       </section>
     </main>

@@ -31,6 +31,7 @@ const memberCategoryInclude = {
 
 function toMember(row: MemberWithRelations): Member {
   return {
+    id: row.id,
     slug: row.slug,
     name: row.name,
     ...(row.credential ? { credential: row.credential } : {}),
@@ -43,6 +44,7 @@ function toMember(row: MemberWithRelations): Member {
     ...(row.instagram ? { instagram: row.instagram } : {}),
     photo: row.photoUrl,
     ...(row.audioUrl ? { audio: row.audioUrl } : {}),
+    createdAt: row.createdAt.toISOString(),
   };
 }
 

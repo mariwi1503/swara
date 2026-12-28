@@ -49,6 +49,7 @@ export default async function AdminMembersPage() {
     audioUrl: r.audioUrl ?? "",
     isActive: r.isActive,
     sortOrder: r.sortOrder,
+    createdAt: r.createdAt.toISOString(),
   }));
 
   const initialCategories: AdminMemberCategoryRow[] = categoryRows.map((c) => ({

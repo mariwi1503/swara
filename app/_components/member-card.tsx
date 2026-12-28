@@ -3,7 +3,15 @@ import Link from "next/link";
 import type { Member } from "../_data/members";
 import { ArrowRight } from "./icons";
 
-export default function MemberCard({ member, eager = false }: { member: Member; eager?: boolean }) {
+export default function MemberCard({
+  member,
+  eager = false,
+  showAllEventBadge = true,
+}: {
+  member: Member;
+  eager?: boolean;
+  showAllEventBadge?: boolean;
+}) {
   return (
     <Link
       href={`/mc/${member.slug}`}
@@ -23,7 +31,7 @@ export default function MemberCard({ member, eager = false }: { member: Member; 
           aria-hidden
           className="absolute inset-0 bg-gradient-to-t from-swara-primary-dark/95 via-swara-primary-dark/70 via-22% to-transparent to-50%"
         />
-        {member.allEvent && (
+        {showAllEventBadge && member.allEvent && (
           <span className="absolute top-4 left-4 rounded-full bg-swara-primary-dark/80 px-3 py-1 text-[11px] font-semibold tracking-wide text-swara-gold-light backdrop-blur-sm">
             Semua Acara
           </span>

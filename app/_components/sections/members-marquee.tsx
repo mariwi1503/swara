@@ -62,7 +62,7 @@ function MemberRow({ members, duplicate = false }: { members: Member[]; duplicat
     <ul className={`flex ${duplicate ? "marquee-dup" : ""}`} aria-hidden={duplicate || undefined} inert={duplicate}>
       {members.map((m) => (
         <li key={m.slug} className="marquee-item w-56 shrink-0 snap-start pr-4 sm:w-64 lg:w-72 lg:pr-6">
-          <MemberCard member={m} />
+          <MemberCard member={m} showAllEventBadge={false} />
         </li>
       ))}
     </ul>

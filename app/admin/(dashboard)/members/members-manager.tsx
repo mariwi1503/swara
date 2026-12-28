@@ -4,10 +4,11 @@ import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { Share } from "@/app/_components/icons";
 import { shareLink } from "@/app/_components/share-link";
-import { memberShareData } from "@/app/_data/members";
+import { memberShareData, memberSorters, memberSortOptions, type MemberSort } from "@/app/_data/members";
 import { cleanPhoneInput, phoneInputProps } from "@/lib/phone";
 import Toast, { type ToastMessage } from "../../_components/toast";
 import MediaUploadField from "../../_components/media-upload-field";
+import { ListFooter, usePagedRows } from "../../_components/table-pagination";
 
 export type AdminMemberCategoryRow = {
   id: number;
@@ -39,9 +40,10 @@ export type AdminMemberRow = {
   audioUrl: string;
   isActive: boolean;
   sortOrder: number;
+  createdAt: string;
 };
 
-type FormState = Omit<AdminMemberRow, "id" | "slug">;
+type FormState = Omit<AdminMemberRow, "id" | "slug" | "createdAt">;
 
 const emptyForm: FormState = {
   name: "",
@@ -77,7 +79,7 @@ export default function MembersManager({
   const [query, setQuery] = useState("");
   const [categoryFilter, setCategoryFilter] = useState<string>("");
   const [skillFilter, setSkillFilter] = useState<string>("");
-  const [sortBy, setSortBy] = useState<"order_asc" | "name_asc" | "name_desc" | "newest" | "active_first">("order_asc");
+  const [sortBy, setSortBy] = useState<"order_asc" | MemberSort>("order_asc");
   const [detailMember, setDetailMember] = useState<AdminMemberRow | null>(null);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
@@ -126,21 +128,11 @@ export default function MembersManager({
         m.slug.toLowerCase().includes(q)
       );
     })
-    .sort((a, b) => {
-      switch (sortBy) {
-        case "name_asc":
-          return a.name.localeCompare(b.name, "id");
-        case "name_desc":
-          return b.name.localeCompare(a.name, "id");
-        case "newest":
-          return b.id - a.id;
-        case "active_first":
-          if (a.isActive !== b.isActive) return a.isActive ? -1 : 1;
-          return a.sortOrder - b.sortOrder || a.id - b.id;
-        default:
-          return a.sortOrder - b.sortOrder || a.id - b.id;
-      }
-    });
+    .sort((a, b) =>
+      sortBy === "order_asc" ? a.sortOrder - b.sortOrder || a.id - b.id : memberSorters[sortBy](a, b),
+    );
+
+  const paged = usePagedRows(filtered);
 
   function openCreate() {
     setEditingId(null);
@@ -451,6 +443,7 @@ export default function MembersManager({
         audioUrl: row.audioUrl ?? "",
         isActive: row.isActive,
         sortOrder: row.sortOrder,
+        createdAt: row.createdAt,
       };
 
       setMembers((prev) => {
@@ -522,7 +515,10 @@ export default function MembersManager({
             <input
               type="search"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                paged.setPage(1);
+              }}
               placeholder="Cari anggota..."
               className="w-full rounded-xl border border-swara-950/12 bg-white py-2 pr-3.5 pl-10 text-sm text-swara-950 placeholder:text-swara-950/40 focus:border-swara-primary focus:ring-2 focus:ring-swara-primary/15 focus:outline-none"
             />
@@ -531,7 +527,10 @@ export default function MembersManager({
           <select
             aria-label="Filter berdasarkan kategori"
             value={categoryFilter}
-            onChange={(e) => setCategoryFilter(e.target.value)}
+            onChange={(e) => {
+              setCategoryFilter(e.target.value);
+              paged.setPage(1);
+            }}
             className="rounded-xl border border-swara-950/12 bg-white px-3.5 py-2 text-sm text-swara-950/85 focus:border-swara-primary focus:ring-2 focus:ring-swara-primary/15 focus:outline-none"
           >
             <option value="">Filter: Semua kategori</option>
@@ -546,7 +545,10 @@ export default function MembersManager({
           <select
             aria-label="Filter berdasarkan skill"
             value={skillFilter}
-            onChange={(e) => setSkillFilter(e.target.value)}
+            onChange={(e) => {
+              setSkillFilter(e.target.value);
+              paged.setPage(1);
+            }}
             className="rounded-xl border border-swara-950/12 bg-white px-3.5 py-2 text-sm text-swara-950/85 focus:border-swara-primary focus:ring-2 focus:ring-swara-primary/15 focus:outline-none"
           >
             <option value="">Filter: Semua skill</option>
@@ -560,14 +562,18 @@ export default function MembersManager({
           <select
             aria-label="Urutkan anggota"
             value={sortBy}
-            onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
+            onChange={(e) => {
+              setSortBy(e.target.value as typeof sortBy);
+              paged.setPage(1);
+            }}
             className="rounded-xl border border-swara-950/12 bg-white px-3.5 py-2 text-sm text-swara-950/85 focus:border-swara-primary focus:ring-2 focus:ring-swara-primary/15 focus:outline-none"
           >
             <option value="order_asc">Urutkan: Tampil</option>
-            <option value="name_asc">Nama (A → Z)</option>
-            <option value="name_desc">Nama (Z → A)</option>
-            <option value="newest">Terbaru</option>
-            <option value="active_first">Aktif dulu</option>
+            {memberSortOptions.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
           </select>
         </div>
 
@@ -611,7 +617,7 @@ export default function MembersManager({
               </tr>
             </thead>
             <tbody className="divide-y divide-swara-950/6">
-              {filtered.map((m) => (
+              {paged.shown.map((m) => (
                 <tr
                   key={m.id}
                   tabIndex={0}
@@ -720,9 +726,7 @@ export default function MembersManager({
             </tbody>
           </table>
         </div>
-        <div className="border-t border-swara-950/6 bg-white px-5 py-3 text-xs text-swara-950/50">
-          Menampilkan {filtered.length} dari {members.length} anggota
-        </div>
+        <ListFooter paged={paged} noun="anggota" all={members.length} className="border-t border-swara-950/6" />
       </div>
 
       {/* Modal Detail Anggota */}
