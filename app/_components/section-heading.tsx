@@ -36,7 +36,11 @@ export default function SectionHeading({
         {title}
       </Title>
       {intro && (
-        <p className={`mt-5 text-base leading-relaxed sm:text-lg ${light ? "text-swara-950/65" : "text-white/65"}`}>
+        <p
+          className={`mt-5 text-base leading-relaxed sm:text-lg ${Title === "h1" ? "hidden lg:block" : ""} ${
+            light ? "text-swara-950/65" : "text-white/65"
+          }`}
+        >
           {intro}
         </p>
       )}

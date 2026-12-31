@@ -27,7 +27,7 @@ export default async function Join({ headingAs: Title = "h2" }: { headingAs?: "h
             <Title className="mt-4 text-3xl leading-tight font-bold tracking-tight text-balance sm:text-5xl">
               Tumbuh bersama komunitas resmi pembawa acara Kota Batam.
             </Title>
-            <p className="mt-5 max-w-xl text-swara-950/75 sm:text-lg">
+            <p className={`${Title === "h1" ? "hidden lg:block " : ""}mt-5 max-w-xl text-swara-950/75 sm:text-lg`}>
               Dapatkan pelatihan dan pembekalan public speaking, jejaring kemitraan dengan instansi dan
               perusahaan, serta panggung untuk berkembang.
             </p>

@@ -6,7 +6,7 @@ import { Suspense } from "react";
 import { fullName, instagramUrl, memberChatLink } from "@/app/_data/members";
 import { getPublicMemberBySlug, getPublicMembers, getSiteSettings } from "@/lib/content";
 import { humasAdviceLink, ORG_FULL_NAME, ORG_NAME, SITE_URL } from "@/app/_data/site";
-import { ArrowLeft, Instagram, Phone, WhatsApp } from "@/app/_components/icons";
+import { ArrowLeft, ArrowRight, Instagram, Phone, WhatsApp } from "@/app/_components/icons";
 import MemberCard from "@/app/_components/member-card";
 import ShareProfile from "@/app/_components/share-profile";
 import VoiceSample from "@/app/_components/voice-sample";
@@ -208,16 +208,36 @@ async function MemberProfile({ params }: Pick<PageProps<"/mc/[slug]">, "params">
         </div>
       </article>
 
-      <section className="mt-24 border-t border-white/10 pt-16 pb-24">
-        <h2 className="text-2xl font-bold sm:text-3xl">Anggota lain di SWARA</h2>
-        <ul className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4 lg:gap-6">
-          {related.map((o) => (
-            <li key={o.slug}>
-              <MemberCard member={o} />
-            </li>
-          ))}
-        </ul>
-      </section>
+      {related.length > 0 && (
+        <section className="mt-24 border-t border-white/10 pt-16 pb-24">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 className="text-2xl font-bold sm:text-3xl">Anggota lain di {ORG_NAME}</h2>
+            <Link
+              href="/members"
+              className="group hidden items-center gap-2 text-sm font-semibold text-swara-aqua transition-colors hover:text-white sm:inline-flex"
+            >
+              Lihat semua {members.length} anggota
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
+          <ul className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4 lg:gap-6">
+            {related.map((o) => (
+              <li key={o.slug}>
+                <MemberCard member={o} />
+              </li>
+            ))}
+          </ul>
+          <div className="mt-10 flex justify-center sm:hidden">
+            <Link
+              href="/members"
+              className="group inline-flex items-center gap-2 rounded-full border border-white/20 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+            >
+              Lihat semua {members.length} anggota
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
+        </section>
+      )}
     </>
   );
 }
